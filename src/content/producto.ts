@@ -32,7 +32,7 @@ export type Perfume = {
   precio: number; // precio de la botella
   antes?: number; // precio antes de la oferta
   decant: number; // precio del decant de 3 ML
-  // Fotos: un id de Unsplash ("1523293182086-...") o una ruta propia ("/perfumes/hawas-ice.svg").
+  // Fotos: un id de Unsplash ("1523293182086-...") o una ruta propia ("/perfumes/hawas-ice.jpg").
   // Para poner tus fotos, guárdalas en public/perfumes/ y cambia la ruta aquí.
   fotos: string[];
   salida: string;
@@ -65,7 +65,7 @@ export const perfumes: Perfume[] = [
   {
     id: "carolina-herrera-good-girl", marca: "Carolina Herrera", nombre: "Good Girl", tipo: "Eau de Parfum", ml: 80, genero: "mujer", coleccion: "disenador",
     notas: ["Dulce", "Floral", "Avainillado"], precio: 560000, decant: 38000,
-    fotos: ["/perfumes/carolina-herrera-good-girl.svg"],
+    fotos: ["/perfumes/carolina-herrera-good-girl.jpg"],
     salida: "Almendra, café", corazon: "Nardo, jazmín sambac", fondo: "Haba tonka, cacao",
     duracion: 85, estela: 80, temporada: "Noche / otoño",
     descripcion: "Audaz y femenino: el contraste entre flores blancas luminosas y un fondo oscuro de cacao y tonka.",
@@ -73,7 +73,7 @@ export const perfumes: Perfume[] = [
   {
     id: "lattafa-yara", marca: "Lattafa", nombre: "Yara", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "arabe",
     notas: ["Dulce", "Avainillado", "Frutal"], precio: 160000, antes: 190000, decant: 12000,
-    fotos: ["/perfumes/lattafa-yara.svg"],
+    fotos: ["/perfumes/lattafa-yara.jpg"],
     salida: "Orquídea, heliotropo, mandarina", corazon: "Acorde gourmand, frutas tropicales", fondo: "Vainilla, almizcle, sándalo",
     duracion: 75, estela: 70, temporada: "Todo el año",
     descripcion: "Cremoso, dulce y tropical. Uno de los árabes femeninos más queridos por su relación calidad-precio.",
@@ -81,7 +81,7 @@ export const perfumes: Perfume[] = [
   {
     id: "rasasi-hawas-ice", marca: "Rasasi", nombre: "Hawas Ice", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "arabe",
     notas: ["Fresco", "Acuático", "Frutal"], precio: 280000, decant: 18000,
-    fotos: ["/perfumes/rasasi-hawas-ice.svg"],
+    fotos: ["/perfumes/rasasi-hawas-ice.jpg"],
     salida: "Manzana, limón, bergamota", corazon: "Ciruela, flor de azahar, cardamomo", fondo: "Ámbar gris, almizcle, pachulí",
     duracion: 75, estela: 75, temporada: "Calor / día",
     descripcion: "La versión más helada de Hawas: fresca, frutal y acuática, ideal para el calor.",
@@ -89,7 +89,7 @@ export const perfumes: Perfume[] = [
   {
     id: "rasasi-hawas-fire", marca: "Rasasi", nombre: "Hawas Fire", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "arabe",
     notas: ["Especiado", "Dulce", "Ámbar"], precio: 280000, decant: 18000,
-    fotos: ["/perfumes/rasasi-hawas-fire.svg"],
+    fotos: ["/perfumes/rasasi-hawas-fire.jpg"],
     salida: "Pimienta, manzana, bergamota", corazon: "Canela, lavanda", fondo: "Ámbar, vainilla, almizcle",
     duracion: 80, estela: 80, temporada: "Noche / frío",
     descripcion: "El lado cálido de Hawas: especiado, dulce y envolvente para las noches frías.",
@@ -97,7 +97,7 @@ export const perfumes: Perfume[] = [
   {
     id: "afnan-9pm-night-out", marca: "Afnan", nombre: "9PM Night Out", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "arabe",
     notas: ["Dulce", "Avainillado", "Ámbar"], precio: 230000, decant: 15000,
-    fotos: ["/perfumes/afnan-9pm-night-out.svg"],
+    fotos: ["/perfumes/afnan-9pm-night-out.jpg"],
     salida: "Manzana, canela, lavanda, bergamota", corazon: "Flor de azahar, lirio de los valles", fondo: "Vainilla, haba tonka, ámbar, pachulí",
     duracion: 85, estela: 85, temporada: "Noche",
     descripcion: "Dulce, cálido y llamativo. Hecho para salir de noche y dejar huella.",
@@ -105,7 +105,7 @@ export const perfumes: Perfume[] = [
   {
     id: "armaf-mandarin-sky", marca: "Armaf", nombre: "Odyssey Mandarin Sky", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "arabe",
     notas: ["Cítrico", "Dulce", "Ámbar"], precio: 220000, decant: 15000,
-    fotos: ["/perfumes/armaf-mandarin-sky.svg"],
+    fotos: ["/perfumes/armaf-mandarin-sky.jpg"],
     salida: "Mandarina, naranja amarga", corazon: "Caramelo, salvia", fondo: "Haba tonka, ámbar, vetiver",
     duracion: 80, estela: 80, temporada: "Todo el año",
     descripcion: "Mandarina jugosa con un fondo dulce de caramelo y tonka. Alegre y muy fácil de llevar.",
@@ -113,7 +113,7 @@ export const perfumes: Perfume[] = [
   {
     id: "valentino-uomo-born-in-roma-intense", marca: "Valentino", nombre: "Uomo Born in Roma Intense", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "disenador",
     notas: ["Avainillado", "Ámbar", "Lavanda"], precio: 620000, decant: 40000,
-    fotos: ["/perfumes/valentino-uomo-born-in-roma-intense.svg"],
+    fotos: ["/perfumes/valentino-uomo-born-in-roma-intense.jpg"],
     salida: "Vainilla", corazon: "Lavanda", fondo: "Vetiver",
     duracion: 85, estela: 80, temporada: "Noche / frío",
     descripcion: "Vainilla intensa con lavanda y vetiver. Elegante, cálido y muy seductor.",
@@ -121,7 +121,7 @@ export const perfumes: Perfume[] = [
   {
     id: "armani-acqua-di-gio", marca: "Giorgio Armani", nombre: "Acqua di Giò", tipo: "Eau de Toilette", ml: 100, genero: "hombre", coleccion: "disenador",
     notas: ["Acuático", "Cítrico", "Aromático"], precio: 480000, decant: 32000,
-    fotos: ["/perfumes/armani-acqua-di-gio.svg"],
+    fotos: ["/perfumes/armani-acqua-di-gio.jpg"],
     salida: "Lima, limón, bergamota, jazmín", corazon: "Notas marinas, romero, durazno", fondo: "Almizcle blanco, cedro, pachulí",
     duracion: 70, estela: 65, temporada: "Calor / día",
     descripcion: "El aroma del mar mediterráneo. Fresco, limpio y atemporal.",
@@ -137,7 +137,7 @@ export const perfumes: Perfume[] = [
   {
     id: "valentino-donna-born-in-roma", marca: "Valentino", nombre: "Donna Born in Roma", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "disenador",
     notas: ["Avainillado", "Floral", "Amaderado"], precio: 650000, decant: 45000,
-    fotos: ["/perfumes/valentino-donna-born-in-roma.svg"],
+    fotos: ["/perfumes/valentino-donna-born-in-roma.jpg"],
     salida: "Grosella negra, pera, bergamota", corazon: "Jazmín", fondo: "Vainilla bourbon, maderas de cachemira",
     duracion: 85, estela: 80, temporada: "Todo el año",
     descripcion: "Floral y avainillado con un toque moderno. Un clásico de la mujer contemporánea.",
@@ -153,7 +153,7 @@ export const perfumes: Perfume[] = [
   {
     id: "lattafa-eclaire", marca: "Lattafa", nombre: "Eclaire", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "arabe",
     notas: ["Dulce", "Caramelo", "Lácteo"], precio: 190000, decant: 13000,
-    fotos: ["/perfumes/lattafa-eclaire.svg"],
+    fotos: ["/perfumes/lattafa-eclaire.jpg"],
     salida: "Caramelo, leche, azúcar", corazon: "Miel, flores blancas", fondo: "Vainilla, praliné, almizcle",
     duracion: 80, estela: 75, temporada: "Otoño / invierno",
     descripcion: "Un postre en frasco: caramelo, leche y vainilla. Dulce, cremoso y adictivo.",
@@ -161,7 +161,7 @@ export const perfumes: Perfume[] = [
   {
     id: "al-haramain-amber-oud-gold", marca: "Al Haramain", nombre: "Amber Oud Gold Edition", tipo: "Eau de Parfum", ml: 120, genero: "unisex", coleccion: "arabe",
     notas: ["Dulce", "Ámbar", "Frutal"], precio: 300000, decant: 20000,
-    fotos: ["/perfumes/al-haramain-amber-oud-gold.svg"],
+    fotos: ["/perfumes/al-haramain-amber-oud-gold.jpg"],
     salida: "Bergamota, notas verdes", corazon: "Melón, piña, ámbar", fondo: "Vainilla, almizcle, maderas",
     duracion: 90, estela: 85, temporada: "Todo el año",
     descripcion: "Dulce, frutal y ambarado, con una estela que se nota. Para él y para ella.",
@@ -169,7 +169,7 @@ export const perfumes: Perfume[] = [
   {
     id: "al-wataniah-sabah-al-ward", marca: "Al Wataniah", nombre: "Sabah Al Ward", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "arabe",
     notas: ["Floral", "Rosa", "Frutal"], precio: 120000, decant: 10000,
-    fotos: ["/perfumes/al-wataniah-sabah-al-ward.svg"],
+    fotos: ["/perfumes/al-wataniah-sabah-al-ward.jpg"],
     salida: "Frutas rojas, bergamota", corazon: "Rosa, jazmín, peonía", fondo: "Almizcle, vainilla",
     duracion: 70, estela: 65, temporada: "Primavera / día",
     descripcion: "Una mañana de rosas: floral, frutal y femenino, a un precio muy accesible.",

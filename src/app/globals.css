@@ -272,3 +272,6 @@ section{padding:72px 0}
   .banner{height:300px}
   .hero .arrow{display:none}
 }
+
+/* Fotos propias de producto (fondo blanco): se ven completas, sin recortar */
+img[src^="/perfumes/"]{object-fit:contain !important;background:#fff}
