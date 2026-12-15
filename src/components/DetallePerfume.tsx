@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import {
-  enlaceWhatsapp, foto, nombreCompleto, perfumes, precio, precioBotella, precioDecant, type Perfume,
+  enlaceWhatsapp, foto, nombreCompleto, perfumes, precio, precioDecant, type Perfume,
 } from "@/content/producto";
 import { useCarrito } from "./Carrito";
 import { IcoCheck, IcoWhatsapp } from "./Iconos";
@@ -18,21 +18,19 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
 
   const [fotoActual, setFotoActual] = useState(0);
   const [modo, setModo] = useState<Modo>("botella");
-  const [ml, setMl] = useState(100);
+  const [ml, setMl] = useState(p.ml);
   const [cantidad, setCantidad] = useState(1);
   const [pestana, setPestana] = useState<string>("notas");
 
-  const opciones = p.kit
-    ? [{ ml: 5, etiqueta: "3 × 5 ML", precio: p.precio }]
-    : modo === "botella"
-      ? [50, 100].map((m) => ({ ml: m, etiqueta: `${m} ML`, precio: precioBotella(p, m) }))
+  const opciones = modo === "botella"
+      ? [{ ml: p.ml, etiqueta: `${p.ml} ML`, precio: p.precio }]
       : [3, 5, 10].map((m) => ({ ml: m, etiqueta: `${m} ML`, precio: precioDecant(p, m) }));
   const actual = opciones.find((o) => o.ml === ml) ?? opciones[opciones.length - 1];
-  const enOferta = modo === "botella" && actual.ml === 100 && !!p.antes;
-  const variante = p.kit ? "Kit 3 × 5 ML" : `${modo === "botella" ? "Botella" : "Decant"} ${actual.etiqueta}`;
+  const enOferta = modo === "botella" && !!p.antes;
+  const variante = `${modo === "botella" ? "Botella" : "Decant"} ${actual.etiqueta}`;
   const mensaje = `Hola NOVA ESSENCE, quiero comprar: ${cantidad} × ${nombre} (${variante}) — ${precio(actual.precio * cantidad)}`;
 
-  const cambiarModo = (m: Modo) => { setModo(m); setMl(m === "botella" ? 100 : 5); };
+  const cambiarModo = (m: Modo) => { setModo(m); setMl(m === "botella" ? p.ml : 5); };
 
   return (
     <>
@@ -57,7 +55,7 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
           <div className="rating"><span className="stars" aria-hidden>★★★★★</span><span>{p.tipo}</span></div>
           <div className="pills">{p.notas.map((n) => <span key={n} className="pill">{n}</span>)}</div>
 
-          {!p.kit && (
+          {(
             <div>
               <div className="opt-label">Presentación</div>
               <div className="seg" role="group" aria-label="Presentación">
@@ -123,7 +121,7 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
             <div className="layer"><small>Corazón</small><h4>Primeras horas</h4><p>{p.corazon}</p></div>
             <div className="layer"><small>Fondo</small><h4>Lo que perdura</h4><p>{p.fondo}</p></div>
           </div>
-          {!p.kit && (
+          {(
             <div className="meters">
               <div className="meter"><span>Duración</span><div className="bar"><i style={{ width: `${p.duracion}%` }} /></div></div>
               <div className="meter"><span>Estela</span><div className="bar"><i style={{ width: `${p.estela}%` }} /></div></div>

@@ -18,19 +18,23 @@ export const producto = {
 };
 
 export type Genero = "hombre" | "mujer" | "unisex";
+export type Coleccion = "arabe" | "disenador";
 
 export type Perfume = {
   id: string;
   marca: string;
   nombre: string;
   tipo: string;
-  genero: Genero;
+  ml: number; // tamaño de la botella
+  genero: Genero; // "unisex" aparece en Hombre y en Mujer
+  coleccion: Coleccion;
   notas: string[];
-  precio: number; // botella de 100 ML (o el kit)
+  precio: number; // precio de la botella
   antes?: number; // precio antes de la oferta
-  decant: number | null; // precio del decant de 3 ML
-  kit?: boolean;
-  fotos: string[]; // ids de fotos de Unsplash
+  decant: number; // precio del decant de 3 ML
+  // Fotos: un id de Unsplash ("1523293182086-...") o una ruta propia ("/perfumes/hawas-ice.svg").
+  // Para poner tus fotos, guárdalas en public/perfumes/ y cambia la ruta aquí.
+  fotos: string[];
   salida: string;
   corazon: string;
   fondo: string;
@@ -40,42 +44,18 @@ export type Perfume = {
   descripcion: string;
 };
 
-// Precios de ejemplo en pesos colombianos: reemplazar por los reales.
+// PRECIOS DE EJEMPLO en pesos colombianos: reemplazar por los reales.
 export const perfumes: Perfume[] = [
   {
-    id: "bleu-de-chanel", marca: "Chanel", nombre: "Bleu de Chanel", tipo: "Eau de Parfum", genero: "hombre",
-    notas: ["Amaderado", "Cítrico", "Aromático"], precio: 720000, decant: 45000,
-    fotos: ["1523293182086-7651a899d37f"],
-    salida: "Toronja, limón, menta", corazon: "Jengibre, nuez moscada, jazmín", fondo: "Sándalo, cedro, incienso",
-    duracion: 80, estela: 70, temporada: "Todo el año",
-    descripcion: "Un aromático amaderado elegante y versátil: fresco al inicio, profundo al final. Perfecto para la oficina y la noche.",
+    id: "dior-sauvage-edp", marca: "Dior", nombre: "Sauvage", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "disenador",
+    notas: ["Aromático", "Fresco especiado", "Ámbar"], precio: 650000, decant: 42000,
+    fotos: ["1747916148863-7164d8920b57", "1698877577733-65ae7dee328c"],
+    salida: "Bergamota de Calabria", corazon: "Pimienta de Sichuan, lavanda, anís estrellado, nuez moscada", fondo: "Ambroxan, vainilla",
+    duracion: 85, estela: 80, temporada: "Todo el año",
+    descripcion: "Fresco, especiado y magnético. Un clásico moderno que funciona de día y de noche.",
   },
   {
-    id: "chanel-no5", marca: "Chanel", nombre: "N°5", tipo: "Eau de Parfum", genero: "mujer",
-    notas: ["Floral", "Empolvado", "Aldehídico"], precio: 790000, decant: 48000,
-    fotos: ["1541643600914-78b084683601"],
-    salida: "Aldehídos, neroli, bergamota", corazon: "Rosa de mayo, jazmín, iris", fondo: "Vainilla, sándalo, vetiver",
-    duracion: 85, estela: 75, temporada: "Otoño / invierno",
-    descripcion: "El clásico floral aldehídico por excelencia. Atemporal, luminoso y femenino.",
-  },
-  {
-    id: "coco-noir", marca: "Chanel", nombre: "Coco Noir", tipo: "Eau de Parfum", genero: "mujer",
-    notas: ["Ámbar", "Floral", "Avainillado"], precio: 760000, antes: 820000, decant: 46000,
-    fotos: ["1594035910387-fea47794261f", "1585218334450-afcf929da36e"],
-    salida: "Bergamota, toronja", corazon: "Rosa, jazmín, geranio", fondo: "Pachulí, haba tonka, vainilla, incienso",
-    duracion: 90, estela: 80, temporada: "Noche / invierno",
-    descripcion: "Oriental intenso y misterioso, con un fondo cálido de pachulí y vainilla. Hecho para la noche.",
-  },
-  {
-    id: "luna-rossa-black", marca: "Prada", nombre: "Luna Rossa Black", tipo: "Eau de Parfum", genero: "hombre",
-    notas: ["Ámbar", "Amaderado", "Almizclado"], precio: 520000, decant: 35000,
-    fotos: ["1610461888750-10bfc601b874"],
-    salida: "Bergamota", corazon: "Angélica, pachulí", fondo: "Ámbar, almizcle, cumarina",
-    duracion: 75, estela: 65, temporada: "Otoño / invierno",
-    descripcion: "Un ambarado oscuro y sensual, de salida chispeante y fondo envolvente.",
-  },
-  {
-    id: "versace-eros", marca: "Versace", nombre: "Eros", tipo: "Eau de Toilette", genero: "hombre",
+    id: "versace-eros", marca: "Versace", nombre: "Eros", tipo: "Eau de Toilette", ml: 100, genero: "hombre", coleccion: "disenador",
     notas: ["Dulce", "Aromático", "Avainillado"], precio: 390000, antes: 450000, decant: 25000,
     fotos: ["1587017539504-67cfbddac569"],
     salida: "Menta, manzana verde, limón", corazon: "Haba tonka, ambroxan, geranio", fondo: "Vainilla, vetiver, cedro",
@@ -83,26 +63,129 @@ export const perfumes: Perfume[] = [
     descripcion: "Fresco, dulce y seductor. Uno de los perfumes masculinos más reconocidos para salir de noche.",
   },
   {
-    id: "kit-descubrimiento", marca: "NOVA ESSENCE", nombre: "Kit Descubrimiento", tipo: "3 decants × 5 ML", genero: "unisex",
-    notas: ["Variado", "Ideal regalo"], precio: 99000, decant: null, kit: true,
-    fotos: ["1784924239523-c725839b1de7", "1654524438549-10892fe4aec4"],
-    salida: "Tú eliges", corazon: "Tres fragancias", fondo: "De nuestro catálogo",
-    duracion: 0, estela: 0, temporada: "Todo el año",
-    descripcion: "Elige tres fragancias del catálogo en decants de 5 ML y encuentra tu próximo favorito antes de comprar la botella.",
+    id: "carolina-herrera-good-girl", marca: "Carolina Herrera", nombre: "Good Girl", tipo: "Eau de Parfum", ml: 80, genero: "mujer", coleccion: "disenador",
+    notas: ["Dulce", "Floral", "Avainillado"], precio: 560000, decant: 38000,
+    fotos: ["/perfumes/carolina-herrera-good-girl.svg"],
+    salida: "Almendra, café", corazon: "Nardo, jazmín sambac", fondo: "Haba tonka, cacao",
+    duracion: 85, estela: 80, temporada: "Noche / otoño",
+    descripcion: "Audaz y femenino: el contraste entre flores blancas luminosas y un fondo oscuro de cacao y tonka.",
+  },
+  {
+    id: "lattafa-yara", marca: "Lattafa", nombre: "Yara", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "arabe",
+    notas: ["Dulce", "Avainillado", "Frutal"], precio: 160000, antes: 190000, decant: 12000,
+    fotos: ["/perfumes/lattafa-yara.svg"],
+    salida: "Orquídea, heliotropo, mandarina", corazon: "Acorde gourmand, frutas tropicales", fondo: "Vainilla, almizcle, sándalo",
+    duracion: 75, estela: 70, temporada: "Todo el año",
+    descripcion: "Cremoso, dulce y tropical. Uno de los árabes femeninos más queridos por su relación calidad-precio.",
+  },
+  {
+    id: "rasasi-hawas-ice", marca: "Rasasi", nombre: "Hawas Ice", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "arabe",
+    notas: ["Fresco", "Acuático", "Frutal"], precio: 280000, decant: 18000,
+    fotos: ["/perfumes/rasasi-hawas-ice.svg"],
+    salida: "Manzana, limón, bergamota", corazon: "Ciruela, flor de azahar, cardamomo", fondo: "Ámbar gris, almizcle, pachulí",
+    duracion: 75, estela: 75, temporada: "Calor / día",
+    descripcion: "La versión más helada de Hawas: fresca, frutal y acuática, ideal para el calor.",
+  },
+  {
+    id: "rasasi-hawas-fire", marca: "Rasasi", nombre: "Hawas Fire", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "arabe",
+    notas: ["Especiado", "Dulce", "Ámbar"], precio: 280000, decant: 18000,
+    fotos: ["/perfumes/rasasi-hawas-fire.svg"],
+    salida: "Pimienta, manzana, bergamota", corazon: "Canela, lavanda", fondo: "Ámbar, vainilla, almizcle",
+    duracion: 80, estela: 80, temporada: "Noche / frío",
+    descripcion: "El lado cálido de Hawas: especiado, dulce y envolvente para las noches frías.",
+  },
+  {
+    id: "afnan-9pm-night-out", marca: "Afnan", nombre: "9PM Night Out", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "arabe",
+    notas: ["Dulce", "Avainillado", "Ámbar"], precio: 230000, decant: 15000,
+    fotos: ["/perfumes/afnan-9pm-night-out.svg"],
+    salida: "Manzana, canela, lavanda, bergamota", corazon: "Flor de azahar, lirio de los valles", fondo: "Vainilla, haba tonka, ámbar, pachulí",
+    duracion: 85, estela: 85, temporada: "Noche",
+    descripcion: "Dulce, cálido y llamativo. Hecho para salir de noche y dejar huella.",
+  },
+  {
+    id: "armaf-mandarin-sky", marca: "Armaf", nombre: "Odyssey Mandarin Sky", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "arabe",
+    notas: ["Cítrico", "Dulce", "Ámbar"], precio: 220000, decant: 15000,
+    fotos: ["/perfumes/armaf-mandarin-sky.svg"],
+    salida: "Mandarina, naranja amarga", corazon: "Caramelo, salvia", fondo: "Haba tonka, ámbar, vetiver",
+    duracion: 80, estela: 80, temporada: "Todo el año",
+    descripcion: "Mandarina jugosa con un fondo dulce de caramelo y tonka. Alegre y muy fácil de llevar.",
+  },
+  {
+    id: "valentino-uomo-born-in-roma-intense", marca: "Valentino", nombre: "Uomo Born in Roma Intense", tipo: "Eau de Parfum", ml: 100, genero: "hombre", coleccion: "disenador",
+    notas: ["Avainillado", "Ámbar", "Lavanda"], precio: 620000, decant: 40000,
+    fotos: ["/perfumes/valentino-uomo-born-in-roma-intense.svg"],
+    salida: "Vainilla", corazon: "Lavanda", fondo: "Vetiver",
+    duracion: 85, estela: 80, temporada: "Noche / frío",
+    descripcion: "Vainilla intensa con lavanda y vetiver. Elegante, cálido y muy seductor.",
+  },
+  {
+    id: "armani-acqua-di-gio", marca: "Giorgio Armani", nombre: "Acqua di Giò", tipo: "Eau de Toilette", ml: 100, genero: "hombre", coleccion: "disenador",
+    notas: ["Acuático", "Cítrico", "Aromático"], precio: 480000, decant: 32000,
+    fotos: ["/perfumes/armani-acqua-di-gio.svg"],
+    salida: "Lima, limón, bergamota, jazmín", corazon: "Notas marinas, romero, durazno", fondo: "Almizcle blanco, cedro, pachulí",
+    duracion: 70, estela: 65, temporada: "Calor / día",
+    descripcion: "El aroma del mar mediterráneo. Fresco, limpio y atemporal.",
+  },
+  {
+    id: "dior-miss-dior", marca: "Dior", nombre: "Miss Dior", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "disenador",
+    notas: ["Floral", "Rosa", "Almizclado"], precio: 650000, decant: 42000,
+    fotos: ["1761937841527-fac9281e53fa"],
+    salida: "Iris, peonía, lirio de los valles", corazon: "Rosa de Grasse", fondo: "Vainilla, almizcle",
+    duracion: 75, estela: 70, temporada: "Primavera / día",
+    descripcion: "Un ramo de flores lleno de amor: romántico, luminoso y delicado.",
+  },
+  {
+    id: "valentino-donna-born-in-roma", marca: "Valentino", nombre: "Donna Born in Roma", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "disenador",
+    notas: ["Avainillado", "Floral", "Amaderado"], precio: 650000, decant: 45000,
+    fotos: ["/perfumes/valentino-donna-born-in-roma.svg"],
+    salida: "Grosella negra, pera, bergamota", corazon: "Jazmín", fondo: "Vainilla bourbon, maderas de cachemira",
+    duracion: 85, estela: 80, temporada: "Todo el año",
+    descripcion: "Floral y avainillado con un toque moderno. Un clásico de la mujer contemporánea.",
+  },
+  {
+    id: "chanel-no5", marca: "Chanel", nombre: "N°5", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "disenador",
+    notas: ["Floral", "Empolvado", "Aldehídico"], precio: 790000, decant: 48000,
+    fotos: ["1541643600914-78b084683601"],
+    salida: "Aldehídos, neroli, bergamota", corazon: "Rosa de mayo, jazmín, iris", fondo: "Vainilla, sándalo, vetiver",
+    duracion: 85, estela: 75, temporada: "Otoño / invierno",
+    descripcion: "El clásico floral aldehídico por excelencia. Atemporal, luminoso y femenino.",
+  },
+  {
+    id: "lattafa-eclaire", marca: "Lattafa", nombre: "Eclaire", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "arabe",
+    notas: ["Dulce", "Caramelo", "Lácteo"], precio: 190000, decant: 13000,
+    fotos: ["/perfumes/lattafa-eclaire.svg"],
+    salida: "Caramelo, leche, azúcar", corazon: "Miel, flores blancas", fondo: "Vainilla, praliné, almizcle",
+    duracion: 80, estela: 75, temporada: "Otoño / invierno",
+    descripcion: "Un postre en frasco: caramelo, leche y vainilla. Dulce, cremoso y adictivo.",
+  },
+  {
+    id: "al-haramain-amber-oud-gold", marca: "Al Haramain", nombre: "Amber Oud Gold Edition", tipo: "Eau de Parfum", ml: 120, genero: "unisex", coleccion: "arabe",
+    notas: ["Dulce", "Ámbar", "Frutal"], precio: 300000, decant: 20000,
+    fotos: ["/perfumes/al-haramain-amber-oud-gold.svg"],
+    salida: "Bergamota, notas verdes", corazon: "Melón, piña, ámbar", fondo: "Vainilla, almizcle, maderas",
+    duracion: 90, estela: 85, temporada: "Todo el año",
+    descripcion: "Dulce, frutal y ambarado, con una estela que se nota. Para él y para ella.",
+  },
+  {
+    id: "al-wataniah-sabah-al-ward", marca: "Al Wataniah", nombre: "Sabah Al Ward", tipo: "Eau de Parfum", ml: 100, genero: "mujer", coleccion: "arabe",
+    notas: ["Floral", "Rosa", "Frutal"], precio: 120000, decant: 10000,
+    fotos: ["/perfumes/al-wataniah-sabah-al-ward.svg"],
+    salida: "Frutas rojas, bergamota", corazon: "Rosa, jazmín, peonía", fondo: "Almizcle, vainilla",
+    duracion: 70, estela: 65, temporada: "Primavera / día",
+    descripcion: "Una mañana de rosas: floral, frutal y femenino, a un precio muy accesible.",
   },
 ];
 
 export const foto = (id: string, w = 900) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+  id.startsWith("/") ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 export const precio = (n: number) => "$" + Math.round(n).toLocaleString("es-CO");
 
 const redondear = (n: number) => Math.round(n / 1000) * 1000;
 const factorDecant: Record<number, number> = { 3: 1, 5: 1.5, 10: 2.6 };
-export const precioDecant = (p: Perfume, ml: number) => redondear((p.decant ?? 0) * factorDecant[ml]);
-export const precioBotella = (p: Perfume, ml: number) => (ml === 100 ? p.precio : redondear(p.precio * 0.65));
+export const precioDecant = (p: Perfume, ml: number) => redondear(p.decant * factorDecant[ml]);
 
-export const nombreCompleto = (p: Perfume) => (p.kit ? p.nombre : `${p.marca} ${p.nombre}`);
+export const nombreCompleto = (p: Perfume) => `${p.marca} ${p.nombre}`;
 
 export const enlaceWhatsapp = (mensaje?: string) =>
   `https://wa.me/${producto.whatsapp}${mensaje ? `?text=${encodeURIComponent(mensaje)}` : ""}`;

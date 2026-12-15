@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/producto/[id]">):
   return p ? { title: `${nombreCompleto(p)} · NOVA ESSENCE`, description: p.descripcion } : {};
 }
 
-const categoria = { hombre: "Hombres", mujer: "Mujeres", unisex: "Decants" };
+const categoria = { hombre: "Hombres", mujer: "Mujeres", unisex: "Unisex" };
 
 export default async function Producto({ params }: PageProps<"/producto/[id]">) {
   const { id } = await params;

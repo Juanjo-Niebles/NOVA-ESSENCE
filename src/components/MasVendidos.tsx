@@ -5,8 +5,8 @@ import { perfumes } from "@/content/producto";
 import TarjetaPerfume from "./TarjetaPerfume";
 import { IcoDer, IcoIzq } from "./Iconos";
 
-export type Filtro = "todos" | "hombre" | "mujer" | "ofertas";
-const filtros: [Filtro, string][] = [["todos", "Todos"], ["hombre", "Hombre"], ["mujer", "Mujer"], ["ofertas", "Ofertas"]];
+export type Filtro = "todos" | "hombre" | "mujer" | "arabe" | "disenador" | "ofertas";
+const filtros: [Filtro, string][] = [["todos", "Todos"], ["hombre", "Hombre"], ["mujer", "Mujer"], ["arabe", "Árabes"], ["disenador", "Diseñador"], ["ofertas", "Ofertas"]];
 
 export default function MasVendidos() {
   const [filtro, setFiltro] = useState<Filtro>("todos");
@@ -20,7 +20,7 @@ export default function MasVendidos() {
   }, []);
 
   const lista = perfumes.filter((p) =>
-    filtro === "todos" ? true : filtro === "ofertas" ? !!p.antes : p.genero === filtro,
+    filtro === "todos" ? true : filtro === "ofertas" ? !!p.antes : filtro === "arabe" || filtro === "disenador" ? p.coleccion === filtro : (p.genero === filtro || p.genero === "unisex"),
   );
   const mover = (dir: number) => riel.current?.scrollBy({ left: dir * riel.current.clientWidth * 0.8, behavior: "smooth" });
 

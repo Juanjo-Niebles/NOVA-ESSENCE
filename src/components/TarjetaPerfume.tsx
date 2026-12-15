@@ -25,13 +25,13 @@ export default function TarjetaPerfume({ p }: { p: Perfume }) {
         <h3 className="name"><Link href={url}>{nombreCompleto(p)}</Link></h3>
         <div className="pills">{p.notas.map((n) => <span key={n} className="pill">{n}</span>)}</div>
         <div className="price">
-          {p.kit ? "3 × 5 ML" : "100 ML"}{" "}
+          {p.ml} ML{" "}
           {p.antes ? (<><b className="sale">{precio(p.precio)}</b><s>{precio(p.antes)}</s></>) : <b>{precio(p.precio)}</b>}
         </div>
-        <div className="decant-from">{p.decant ? `o decant desde ${precio(p.decant)}` : "Arma tu kit"}</div>
+        <div className="decant-from">o decant desde {precio(p.decant)}</div>
         <button
           className="btn btn-dark"
-          onClick={() => agregar({ id: p.id, nombre: nombreCompleto(p), variante: p.kit ? "Kit 3 × 5 ML" : "Botella 100 ML", precio: p.precio, cantidad: 1, foto: p.fotos[0] })}
+          onClick={() => agregar({ id: p.id, nombre: nombreCompleto(p), variante: `Botella ${p.ml} ML`, precio: p.precio, cantidad: 1, foto: p.fotos[0] })}
         >
           Agregar al carrito
         </button>

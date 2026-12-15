@@ -45,7 +45,7 @@ export default function Home() {
               <div className="size-card"><b>5 ML</b><span>≈ 70 atomizaciones</span></div>
               <div className="size-card"><b>10 ML</b><span>≈ 140 atomizaciones</span></div>
             </div>
-            <Link className="btn btn-dark" href="/producto/kit-descubrimiento">Arma tu kit de decants</Link>
+            <Link className="btn btn-dark" href="#mas-vendidos">Ver perfumes en decant</Link>
           </div>
         </div>
       </section>

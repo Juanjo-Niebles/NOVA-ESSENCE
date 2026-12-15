@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="VALENTINO Donna Born in Roma">
+<rect width="800" height="800" fill="#f7e1e6"/>
+<ellipse cx="400" cy="690" rx="190" ry="22" fill="#7a2f43" opacity=".12"/>
+<rect x="352" y="150" width="96" height="92" rx="10" fill="#7a2f43"/>
+<rect x="372" y="236" width="56" height="44" rx="6" fill="#7a2f43" opacity=".75"/>
+<rect x="230" y="272" width="340" height="410" rx="46" fill="#e8a3b3"/>
+<rect x="230" y="272" width="340" height="410" rx="46" fill="#fff" opacity=".18"/>
+<rect x="258" y="300" width="40" height="350" rx="20" fill="#fff" opacity=".28"/>
+<rect x="282" y="410" width="236" height="170" rx="8" fill="#fff" opacity=".92"/>
+<text x="400" y="455" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" letter-spacing="4" fill="#7a2f43" opacity=".75">VALENTINO</text>
+<text x="400" y="488" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#7a2f43">Donna Born in</text><text x="400" y="522" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#7a2f43">Roma</text>
+</svg>
