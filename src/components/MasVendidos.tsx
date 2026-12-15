@@ -4,24 +4,30 @@ import { useEffect, useRef, useState } from "react";
 import { perfumes } from "@/content/producto";
 import TarjetaPerfume from "./TarjetaPerfume";
 import { IcoDer, IcoIzq } from "./Iconos";
+import { cumpleFiltro, familias, type Filtro } from "./filtros";
 
-export type Filtro = "todos" | "hombre" | "mujer" | "arabe" | "disenador" | "ofertas";
 const filtros: [Filtro, string][] = [["todos", "Todos"], ["hombre", "Hombre"], ["mujer", "Mujer"], ["arabe", "Árabes"], ["disenador", "Diseñador"], ["ofertas", "Ofertas"]];
 
 export default function MasVendidos() {
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const riel = useRef<HTMLDivElement>(null);
 
-  // Las categorías de arriba (Hombres / Mujeres) cambian este filtro.
+  // Si llegamos con un filtro en el link (por ejemplo desde el menú en otra página), lo aplicamos.
+  useEffect(() => {
+    const f = new URLSearchParams(window.location.search).get("f");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (f) setFiltro(f);
+  }, []);
+
+  // El menú, las categorías y las familias cambian este filtro sin recargar la página.
   useEffect(() => {
     const f = (e: Event) => setFiltro((e as CustomEvent<Filtro>).detail);
     window.addEventListener("nova:filtro", f);
     return () => window.removeEventListener("nova:filtro", f);
   }, []);
 
-  const lista = perfumes.filter((p) =>
-    filtro === "todos" ? true : filtro === "ofertas" ? !!p.antes : filtro === "arabe" || filtro === "disenador" ? p.coleccion === filtro : (p.genero === filtro || p.genero === "unisex"),
-  );
+  const lista = perfumes.filter((p) => cumpleFiltro(p, filtro));
+  const familia = filtro.startsWith("nota:") ? familias[filtro.slice(5)] : undefined;
   const mover = (dir: number) => riel.current?.scrollBy({ left: dir * riel.current.clientWidth * 0.8, behavior: "smooth" });
 
   return (
@@ -38,6 +44,12 @@ export default function MasVendidos() {
             ))}
           </div>
         </div>
+        {familia && (
+          <p className="filtro-activo">
+            Familia: <b>{familia.nombre}</b> · {lista.length} perfumes{" "}
+            <button onClick={() => setFiltro("todos")}>Ver todos</button>
+          </p>
+        )}
         <div className="rail-wrap">
           <button className="arrow prev" aria-label="Productos anteriores" onClick={() => mover(-1)}><IcoIzq /></button>
           <div className="rail" ref={riel}>

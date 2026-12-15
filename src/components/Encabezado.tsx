@@ -1,28 +1,36 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { producto } from "@/content/producto";
+import { foto, nombreCompleto, perfumes, precio, producto } from "@/content/producto";
 import { useCarrito } from "./Carrito";
+import FiltroLink from "./FiltroLink";
+import { buscarPerfumes } from "./filtros";
 import { IcoBolsa, IcoBuscar, IcoCorazon, IcoMenu, IcoUsuario } from "./Iconos";
 
+// Menú principal: cada opción abre "Más vendidos" con su filtro (o la sección de decants).
 const menu: [string, string][] = [
-  ["OFERTAS", "/#mas-vendidos"],
-  ["VER TODOS", "/#mas-vendidos"],
-  ["LO NUEVO", "/#mas-vendidos"],
-  ["HOMBRES", "/#categorias"],
-  ["MUJERES", "/#categorias"],
-  ["DECANTS (MUESTRAS)", "/#decants"],
-  ["ÁRABES", "/#colecciones"],
-  ["DISEÑADOR", "/#colecciones"],
-  ["TIENDAS", "/#contacto"],
+  ["OFERTAS", "ofertas"],
+  ["VER TODOS", "todos"],
+  ["HOMBRES", "hombre"],
+  ["MUJERES", "mujer"],
+  ["DECANTS (MUESTRAS)", "decants"],
+  ["ÁRABES", "arabe"],
+  ["DISEÑADOR", "disenador"],
 ];
 
 export default function Encabezado() {
-  const { items, abrir, favoritos } = useCarrito();
+  const { items, abrir, favoritos, abrirFavoritos, avisar } = useCarrito();
+  const router = useRouter();
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [buscar, setBuscar] = useState(false);
+  const [consulta, setConsulta] = useState("");
   const cantidad = items.reduce((s, i) => s + i.cantidad, 0);
+  const resultados = buscarPerfumes(perfumes, consulta);
+
+  const cerrarBusqueda = () => { setBuscar(false); setConsulta(""); };
+  const abrirPerfume = (id: string) => { cerrarBusqueda(); router.push(`/producto/${id}`); };
 
   return (
     <>
@@ -39,9 +47,9 @@ export default function Encabezado() {
             <img src="/logo.svg" alt="NOVA ESSENCE" />
           </Link>
           <div className="icons">
-            <button className="icon-btn" aria-label="Buscar" onClick={() => setBuscar(!buscar)}><IcoBuscar /></button>
-            <button className="icon-btn" aria-label="Mi cuenta"><IcoUsuario /></button>
-            <button className="icon-btn" aria-label="Favoritos">
+            <button className="icon-btn" aria-label="Buscar" aria-expanded={buscar} onClick={() => (buscar ? cerrarBusqueda() : setBuscar(true))}><IcoBuscar /></button>
+            <button className="icon-btn" aria-label="Mi cuenta" onClick={() => avisar("Muy pronto podrás entrar con Google para ver tus pedidos y favoritos")}><IcoUsuario /></button>
+            <button className="icon-btn" aria-label="Favoritos" onClick={abrirFavoritos}>
               <IcoCorazon />
               {favoritos.length > 0 && <span className="badge">{favoritos.length}</span>}
             </button>
@@ -53,12 +61,44 @@ export default function Encabezado() {
         </div>
         <div className={`search-bar${buscar ? " open" : ""}`}>
           <label className="sr-only" htmlFor="q">Buscar perfume</label>
-          <input id="q" type="search" placeholder="Busca por perfume, marca o nota…" />
+          <input
+            id="q"
+            type="search"
+            placeholder="Busca por perfume, marca o nota…"
+            autoComplete="off"
+            value={consulta}
+            ref={(el) => { if (el && buscar) el.focus(); }}
+            onChange={(e) => setConsulta(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && resultados[0]) abrirPerfume(resultados[0].id);
+              if (e.key === "Escape") cerrarBusqueda();
+            }}
+          />
+          {consulta.trim() && (
+            <div className="search-results" role="listbox" aria-label="Resultados de búsqueda">
+              {resultados.length === 0 ? (
+                <p className="search-empty">No encontramos ese perfume. Escríbenos por WhatsApp y te lo conseguimos.</p>
+              ) : (
+                resultados.map((p) => (
+                  <Link key={p.id} href={`/producto/${p.id}`} className="search-item" role="option" aria-selected={false} onClick={cerrarBusqueda}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={foto(p.fotos[0], 120)} alt="" />
+                    <span className="n">{nombreCompleto(p)}</span>
+                    <b>{precio(p.precio)}</b>
+                  </Link>
+                ))
+              )}
+            </div>
+          )}
         </div>
         <nav className={`nav${menuAbierto ? " open" : ""}`} aria-label="Principal">
-          {menu.map(([t, u]) => (
-            <Link key={t} href={u} onClick={() => setMenuAbierto(false)}>{t}</Link>
-          ))}
+          {menu.map(([t, f]) =>
+            f === "decants" ? (
+              <Link key={t} href="/#decants" onClick={() => setMenuAbierto(false)}>{t}</Link>
+            ) : (
+              <FiltroLink key={t} filtro={f} alTocar={() => setMenuAbierto(false)}>{t}</FiltroLink>
+            ),
+          )}
         </nav>
       </header>
     </>

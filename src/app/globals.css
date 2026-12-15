@@ -264,7 +264,8 @@ section{padding:72px 0}
   .cats{display:flex;overflow-x:auto;gap:16px;scrollbar-width:none;margin:0 -24px;padding:0 24px}
   .cat{flex:0 0 116px}
   .cat span{font-size:13px}
-  .icons [aria-label="Mi cuenta"],.icons [aria-label="Favoritos"]{display:none}
+  .icons [aria-label="Mi cuenta"]{display:none}
+  .icons .icon-btn{width:38px}
   .icons{gap:0}
   .logo img{height:46px}
   .families{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -275,3 +276,21 @@ section{padding:72px 0}
 
 /* Fotos propias de producto (fondo blanco): se ven completas, sin recortar */
 img[src^="/perfumes/"]{object-fit:contain !important;background:#fff}
+
+/* Buscador con resultados */
+.search-bar{position:relative}
+.search-results{position:absolute;left:24px;right:24px;top:calc(100% - 14px);background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.12);z-index:40;max-height:60vh;overflow:auto}
+.search-item{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.search-item:hover{background:var(--card)}
+.search-item img{width:48px;height:48px;object-fit:cover;border-radius:4px}
+.search-item .n{font-size:15px}
+.search-empty{margin:0;padding:16px;color:var(--muted)}
+/* Favoritos */
+.ci .ver{display:inline-block;margin-top:4px;font-size:13px;color:var(--ink);text-decoration:underline}
+.pdp-title{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.fav-pdp{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}
+.fav-pdp svg{width:21px;height:21px}
+.fav-pdp.on svg{fill:var(--sale);stroke:var(--sale)}
+/* Filtro de familia activo */
+.filtro-activo{margin:0 0 14px;color:var(--muted);font-size:15px}
+.filtro-activo button{border:0;background:none;text-decoration:underline;cursor:pointer;font:inherit;color:var(--ink)}

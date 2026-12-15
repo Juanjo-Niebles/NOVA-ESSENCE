@@ -6,13 +6,14 @@ import {
   enlaceWhatsapp, foto, nombreCompleto, perfumes, precio, precioDecant, type Perfume,
 } from "@/content/producto";
 import { useCarrito } from "./Carrito";
-import { IcoCheck, IcoWhatsapp } from "./Iconos";
+import { IcoCheck, IcoCorazon, IcoWhatsapp } from "./Iconos";
 
 type Modo = "botella" | "decant";
 const pestanas = [["notas", "Notas olfativas"], ["desc", "Descripción"], ["decant", "Sobre los decants"], ["resenas", "Reseñas"]] as const;
 
 export default function DetallePerfume({ p }: { p: Perfume }) {
-  const { agregar } = useCarrito();
+  const { agregar, favoritos, alternarFavorito } = useCarrito();
+  const fav = favoritos.includes(p.id);
   const nombre = nombreCompleto(p);
   const fotos = [...p.fotos, ...perfumes.filter((x) => x.id !== p.id).map((x) => x.fotos[0])].slice(0, 4);
 
@@ -51,7 +52,12 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
 
         <div className="info">
           <div className="brand">{p.marca}</div>
-          <h1>{nombre}</h1>
+          <div className="pdp-title">
+            <h1>{nombre}</h1>
+            <button className={`fav-pdp${fav ? " on" : ""}`} aria-label={fav ? "Quitar de favoritos" : "Guardar en favoritos"} aria-pressed={fav} onClick={() => alternarFavorito(p.id)}>
+              <IcoCorazon />
+            </button>
+          </div>
           <div className="rating"><span className="stars" aria-hidden>★★★★★</span><span>{p.tipo}</span></div>
           <div className="pills">{p.notas.map((n) => <span key={n} className="pill">{n}</span>)}</div>
 

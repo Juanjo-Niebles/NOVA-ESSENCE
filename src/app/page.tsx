@@ -4,14 +4,15 @@ import { foto } from "@/content/producto";
 import Portada from "@/components/Portada";
 import Categorias from "@/components/Categorias";
 import MasVendidos from "@/components/MasVendidos";
+import FiltroLink from "@/components/FiltroLink";
 
 const familias = [
-  { nombre: "Amaderado", icono: <><path d="M12 22V9" /><path d="M12 9l-5 5M12 13l5-4" /><path d="M5 22h14" /></> },
-  { nombre: "Dulce", icono: <><path d="M7 4h10l-2 6H9z" /><path d="M9 10v10h6V10" /></> },
-  { nombre: "Cítrico", icono: <><circle cx="12" cy="12" r="8" /><path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11" /></> },
-  { nombre: "Floral", icono: <><circle cx="12" cy="10" r="2.5" /><path d="M12 7.5C12 4 15 3 16 5s-1.5 4-4 5M12 7.5C12 4 9 3 8 5s1.5 4 4 5M9.5 10C6 10 5 13 7 14s4-1.5 5-4M14.5 10c3.5 0 4.5 3 2.5 4s-4-1.5-5-4M12 12.5V21" /></> },
-  { nombre: "Ámbar", icono: <path d="M12 3l7 9-7 9-7-9z" /> },
-  { nombre: "Frutal", icono: <><circle cx="12" cy="14" r="7" /><path d="M12 7c0-2 1-4 3-4" /></> },
+  { id: "amaderado", nombre: "Amaderado", icono: <><path d="M12 22V9" /><path d="M12 9l-5 5M12 13l5-4" /><path d="M5 22h14" /></> },
+  { id: "dulce", nombre: "Dulce", icono: <><path d="M7 4h10l-2 6H9z" /><path d="M9 10v10h6V10" /></> },
+  { id: "citrico", nombre: "Cítrico", icono: <><circle cx="12" cy="12" r="8" /><path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11" /></> },
+  { id: "floral", nombre: "Floral", icono: <><circle cx="12" cy="10" r="2.5" /><path d="M12 7.5C12 4 15 3 16 5s-1.5 4-4 5M12 7.5C12 4 9 3 8 5s1.5 4 4 5M9.5 10C6 10 5 13 7 14s4-1.5 5-4M14.5 10c3.5 0 4.5 3 2.5 4s-4-1.5-5-4M12 12.5V21" /></> },
+  { id: "ambar", nombre: "Ámbar", icono: <path d="M12 3l7 9-7 9-7-9z" /> },
+  { id: "frutal", nombre: "Frutal", icono: <><circle cx="12" cy="14" r="7" /><path d="M12 7c0-2 1-4 3-4" /></> },
 ];
 
 const beneficios = [
@@ -56,9 +57,9 @@ export default function Home() {
           <div className="section-head"><div className="eyebrow">Familias olfativas</div><h2>¿Qué aroma te gusta?</h2></div>
           <div className="families">
             {familias.map((f) => (
-              <a key={f.nombre} className="family" href="#mas-vendidos">
+              <FiltroLink key={f.nombre} className="family" filtro={`nota:${f.id}`}>
                 <span className="ico"><Linea>{f.icono}</Linea></span>{f.nombre}
-              </a>
+              </FiltroLink>
             ))}
           </div>
         </div>
@@ -67,14 +68,14 @@ export default function Home() {
       {/* Colecciones */}
       <section id="colecciones" style={{ paddingTop: 0 }}>
         <div className="wrap banners">
-          <a className="banner" href="#mas-vendidos">
+          <FiltroLink className="banner" filtro="arabe">
             <img src={foto("1761329842950-f3551938e4da", 1100)} alt="" loading="lazy" />
             <div className="txt"><div className="eyebrow">Colección</div><h3>Perfumes árabes</h3><span className="btn btn-light">Descubrir</span></div>
-          </a>
-          <a className="banner" href="#mas-vendidos">
+          </FiltroLink>
+          <FiltroLink className="banner" filtro="disenador">
             <img src={foto("1541643600914-78b084683601", 1100)} alt="" loading="lazy" />
             <div className="txt"><div className="eyebrow">Colección</div><h3>Perfumes de diseñador</h3><span className="btn btn-light">Descubrir</span></div>
-          </a>
+          </FiltroLink>
         </div>
       </section>
 
