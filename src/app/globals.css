@@ -294,3 +294,125 @@ img[src^="/perfumes/"]{object-fit:contain !important;background:#fff}
 /* Filtro de familia activo */
 .filtro-activo{margin:0 0 14px;color:var(--muted);font-size:15px}
 .filtro-activo button{border:0;background:none;text-decoration:underline;cursor:pointer;font:inherit;color:var(--ink)}
+
+/* ============ Celular cómodo (hasta 520 px) ============ */
+@media (max-width:520px){
+  /* General */
+  body{font-size:15px}
+  section{padding:40px 0}
+  .wrap{padding:0 16px}
+  .section-head{margin-bottom:22px}
+  .section-head h2,.h2{font-size:26px}
+  .eyebrow{font-size:11px;letter-spacing:.22em}
+  .btn{min-height:44px;padding:0 16px;font-size:12px;letter-spacing:.1em}
+  .solo-pc{display:none}
+
+  /* Encabezado */
+  .announce{font-size:10px;letter-spacing:.04em;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .header-top{padding:8px 12px}
+  .logo img{height:36px}
+  .icons .icon-btn{width:36px;height:44px}
+  .icon-btn svg{width:21px;height:21px}
+
+  /* Portada */
+  .hero{height:420px}
+  .hero-copy .wrap{padding:0 18px}
+  .hero h1{font-size:32px;margin:8px 0 10px}
+  .hero p{font-size:15px;margin:0 0 18px}
+  .hero .actions{flex-wrap:nowrap;gap:8px}
+  .hero .actions .btn{flex:1;padding:0 10px}
+
+  /* Categorías */
+  .cats{margin:0 -16px;padding:0 16px;gap:12px}
+  .cat{flex:0 0 88px}
+  .cat .ph{margin-bottom:8px}
+  .cat span{font-size:11px;letter-spacing:.1em}
+
+  /* Más vendidos: 2 perfumes por fila (se desliza de lado para ver más) */
+  .head-row{margin-bottom:16px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px;width:calc(100% + 32px)}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;padding:7px 14px;font-size:13px;min-height:36px}
+  .rail{grid-auto-columns:calc((100% - 12px)/2);gap:12px}
+  .card .body{padding:10px 10px 12px;gap:6px}
+  .brand{font-size:10px;letter-spacing:.1em}
+  .name{font-size:17px}
+  .pill{font-size:11px;padding:2px 8px}
+  .card .pill:nth-child(n+3){display:none}
+  .price{font-size:11px}
+  .price b{font-size:18px;margin-left:2px}
+  .price s{font-size:14px;margin-left:4px}
+  .decant-from{font-size:11px;line-height:1.3}
+  .card .btn{margin-top:4px;padding:0 6px}
+  .fav{top:8px;right:8px;width:34px;height:34px}
+  .fav svg{width:16px;height:16px}
+  .tag{top:8px;left:8px;font-size:11px;padding:3px 8px}
+  .filtro-activo{font-size:13px}
+
+  /* ¿Qué es un decant? */
+  .split{gap:18px}
+  .split .ph{aspect-ratio:16/9}
+  .split p{font-size:15px}
+  .sizes{flex-wrap:nowrap;gap:8px;margin:16px 0 20px}
+  .size-card{flex:1;min-width:0;padding:10px 4px}
+  .size-card b{font-size:22px}
+  .size-card span{font-size:11px;line-height:1.2;display:block}
+
+  /* Familias olfativas: 3 por fila */
+  .families{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .family{padding:12px 4px;gap:6px;font-size:13px}
+  .family .ico{width:38px;height:38px}
+  .family .ico svg{width:19px;height:19px}
+
+  /* Colecciones */
+  .banners{gap:12px}
+  .banner{height:200px}
+  .banner .txt{left:18px;bottom:16px}
+  .banner h3{font-size:26px;margin:2px 0 8px}
+
+  /* Beneficios 2 × 2 */
+  .perks{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:22px 0}
+  .perk{flex-direction:column;align-items:flex-start;gap:6px}
+  .perk .ico{width:38px;height:38px}
+  .perk .ico svg{width:18px;height:18px}
+  .perk b{font-size:14px}
+  .perk span{font-size:12px;line-height:1.3;display:block}
+
+  /* Pie de página */
+  .footer{padding:32px 0 20px;margin-top:40px}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+  .footer-grid > :first-child{grid-column:1 / -1}
+  .footer .logo-w img{height:40px}
+  .footer h4{font-size:12px;margin-bottom:10px}
+  .footer ul{font-size:14px;gap:8px}
+  .copy{margin-top:24px;padding-top:16px;font-size:12px}
+  .wa-float{width:54px;height:54px;right:14px;bottom:14px}
+  .wa-float svg{width:28px;height:28px}
+
+  /* Ficha del perfume */
+  .crumbs{font-size:12px;padding:14px 0 4px}
+  .pdp{gap:20px;padding:8px 0 24px}
+  .gallery .main{aspect-ratio:auto;height:320px}
+  .thumbs{gap:8px;margin-top:8px;grid-template-columns:repeat(4,56px)}
+  .info{gap:14px}
+  .info h1{font-size:28px}
+  .fav-pdp{width:44px;height:44px}
+  .pdp-price b{font-size:30px}
+  .pdp-price s{font-size:20px}
+  .seg button{padding:8px}
+  .chips button{min-width:72px;padding:10px}
+  .assure{font-size:14px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;font-size:13px;padding:12px 0}
+  .panel{padding:20px 0}
+  .layer{padding:16px}
+  .layer h4{font-size:21px}
+  .pyramid,.meters{gap:10px}
+
+  /* Paneles (carrito y favoritos) */
+  .drawer-head{padding:14px 16px}
+  .drawer-head h3{font-size:24px}
+  .drawer-items{padding:4px 16px}
+  .drawer-foot{padding:14px 16px}
+}

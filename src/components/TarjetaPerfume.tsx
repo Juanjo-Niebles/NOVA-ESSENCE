@@ -33,7 +33,7 @@ export default function TarjetaPerfume({ p }: { p: Perfume }) {
           className="btn btn-dark"
           onClick={() => agregar({ id: p.id, nombre: nombreCompleto(p), variante: `Botella ${p.ml} ML`, precio: p.precio, cantidad: 1, foto: p.fotos[0] })}
         >
-          Agregar al carrito
+          Agregar<span className="solo-pc"> al carrito</span>
         </button>
       </div>
     </article>
