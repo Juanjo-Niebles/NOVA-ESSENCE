@@ -1,78 +1,94 @@
-import { producto } from "@/content/producto";
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import { foto } from "@/content/producto";
+import Portada from "@/components/Portada";
+import Categorias from "@/components/Categorias";
+import MasVendidos from "@/components/MasVendidos";
+
+const familias = [
+  { nombre: "Amaderado", icono: <><path d="M12 22V9" /><path d="M12 9l-5 5M12 13l5-4" /><path d="M5 22h14" /></> },
+  { nombre: "Dulce", icono: <><path d="M7 4h10l-2 6H9z" /><path d="M9 10v10h6V10" /></> },
+  { nombre: "Cítrico", icono: <><circle cx="12" cy="12" r="8" /><path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11" /></> },
+  { nombre: "Floral", icono: <><circle cx="12" cy="10" r="2.5" /><path d="M12 7.5C12 4 15 3 16 5s-1.5 4-4 5M12 7.5C12 4 9 3 8 5s1.5 4 4 5M9.5 10C6 10 5 13 7 14s4-1.5 5-4M14.5 10c3.5 0 4.5 3 2.5 4s-4-1.5-5-4M12 12.5V21" /></> },
+  { nombre: "Ámbar", icono: <path d="M12 3l7 9-7 9-7-9z" /> },
+  { nombre: "Frutal", icono: <><circle cx="12" cy="14" r="7" /><path d="M12 7c0-2 1-4 3-4" /></> },
+];
+
+const beneficios = [
+  { t: "Envío nacional", d: "Entrega en 2 a 5 días hábiles", icono: <><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></> },
+  { t: "100% originales", d: "Garantía de autenticidad", icono: <><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" /><path d="M9 12l2 2 4-4" /></> },
+  { t: "Pago seguro", d: "Tarjeta, PSE o contra entrega", icono: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18" /></> },
+  { t: "Asesoría personal", d: "Te ayudamos a elegir por WhatsApp", icono: <path d="M4 20l1.3-4A8 8 0 1 1 8 19z" /> },
+];
+
+const Linea = ({ children }: { children: React.ReactNode }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden>{children}</svg>
+);
 
 export default function Home() {
-  const { principal, secundario } = producto.colores;
-  const degradado = `linear-gradient(90deg, ${principal}, ${secundario})`;
-
   return (
-    <div
-      className="relative flex min-h-screen flex-col overflow-hidden"
-    >
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-        <span className="text-xl font-bold tracking-tight">{producto.nombre}</span>
-        <a
-          href="#como-funciona"
-          className="rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:text-foreground"
-        >
-          Cómo funciona
-        </a>
-      </header>
+    <main>
+      <Portada />
+      <Categorias />
+      <MasVendidos />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6">
-        {/* Portada */}
-        <section className="flex flex-col items-start gap-8 py-20 md:py-28">
-          <h1 className="max-w-4xl text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
-            {producto.titulo}
-          </h1>
-          <p className="max-w-2xl text-lg text-muted md:text-xl">{producto.subtitulo}</p>
-          <a
-            href="#como-funciona"
-            className="rounded-full px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:scale-[1.03]"
-            style={{ background: degradado }}
-          >
-            {producto.botonPrincipal}
+      {/* Decants */}
+      <section id="decants" style={{ background: "var(--card)" }}>
+        <div className="wrap split">
+          <div className="ph"><img src={foto("1784924239523-c725839b1de7", 1100)} alt="Frascos de perfume y muestras" loading="lazy" /></div>
+          <div>
+            <div className="eyebrow">Prueba antes de comprar</div>
+            <h2 className="h2">¿Qué es un decant?</h2>
+            <p>Es una porción del perfume original, envasada en un atomizador pequeño. Pruebas cómo funciona en tu piel por varios días, o lo llevas en el bolso, sin pagar la botella completa.</p>
+            <div className="sizes">
+              <div className="size-card"><b>3 ML</b><span>≈ 40 atomizaciones</span></div>
+              <div className="size-card"><b>5 ML</b><span>≈ 70 atomizaciones</span></div>
+              <div className="size-card"><b>10 ML</b><span>≈ 140 atomizaciones</span></div>
+            </div>
+            <Link className="btn btn-dark" href="/producto/kit-descubrimiento">Arma tu kit de decants</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Familias olfativas */}
+      <section>
+        <div className="wrap">
+          <div className="section-head"><div className="eyebrow">Familias olfativas</div><h2>¿Qué aroma te gusta?</h2></div>
+          <div className="families">
+            {familias.map((f) => (
+              <a key={f.nombre} className="family" href="#mas-vendidos">
+                <span className="ico"><Linea>{f.icono}</Linea></span>{f.nombre}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Colecciones */}
+      <section id="colecciones" style={{ paddingTop: 0 }}>
+        <div className="wrap banners">
+          <a className="banner" href="#mas-vendidos">
+            <img src={foto("1761329842950-f3551938e4da", 1100)} alt="" loading="lazy" />
+            <div className="txt"><div className="eyebrow">Colección</div><h3>Perfumes árabes</h3><span className="btn btn-light">Descubrir</span></div>
           </a>
-        </section>
+          <a className="banner" href="#mas-vendidos">
+            <img src={foto("1541643600914-78b084683601", 1100)} alt="" loading="lazy" />
+            <div className="txt"><div className="eyebrow">Colección</div><h3>Perfumes de diseñador</h3><span className="btn btn-light">Descubrir</span></div>
+          </a>
+        </div>
+      </section>
 
-        {/* Cómo funciona */}
-        <section id="como-funciona" className="py-16">
-          <h2 className="mb-10 text-3xl font-bold md:text-4xl">Cómo funciona</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {producto.pasos.map((paso, i) => (
-              <div key={paso.titulo} className="rounded-2xl border border-border bg-card p-7">
-                <span
-                  className="mb-5 flex h-11 w-11 items-center justify-center rounded-full text-lg font-bold text-white"
-                  style={{ background: degradado }}
-                >
-                  {i + 1}
-                </span>
-                <h3 className="mb-2 text-xl font-semibold">{paso.titulo}</h3>
-                <p className="text-muted">{paso.texto}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Beneficios */}
-        <section className="py-16">
-          <h2 className="mb-10 text-3xl font-bold md:text-4xl">Por qué usarlo</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {producto.beneficios.map((b) => (
-              <div key={b.titulo} className="rounded-2xl border border-border bg-card p-7">
-                <h3 className="mb-2 text-xl font-semibold">{b.titulo}</h3>
-                <p className="text-muted">{b.texto}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <footer className="mx-auto flex w-full max-w-6xl items-center justify-between border-t border-border px-6 py-8 text-sm text-muted">
-        <span>
-          © 2026 {producto.nombre}
-        </span>
-        <span>Hecho en NEXT</span>
-      </footer>
-    </div>
+      {/* Beneficios */}
+      <div className="wrap">
+        <div className="perks">
+          {beneficios.map((b) => (
+            <div key={b.t} className="perk">
+              <span className="ico"><Linea>{b.icono}</Linea></span>
+              <div><b>{b.t}</b><span>{b.d}</span></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </main>
   );
 }

@@ -1,23 +1,38 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 import { producto } from "@/content/producto";
+import { CarritoProvider } from "@/components/Carrito";
+import Encabezado from "@/components/Encabezado";
+import PiePagina from "@/components/PiePagina";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600"],
+});
+const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: producto.nombre,
-  description: producto.titulo,
+  title: `${producto.nombre} · Perfumes originales y decants`,
+  description: producto.subtitulo,
+  icons: { icon: "/logo.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${poppins.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="es" className={`${cormorant.variable} ${jost.variable}`}>
+      <body>
+        <CarritoProvider>
+          <Encabezado />
+          {children}
+          <PiePagina />
+        </CarritoProvider>
+      </body>
     </html>
   );
 }

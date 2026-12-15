@@ -1,0 +1,148 @@
+"use client";
+/* eslint-disable @next/next/no-img-element */
+
+import { useState } from "react";
+import {
+  enlaceWhatsapp, foto, nombreCompleto, perfumes, precio, precioBotella, precioDecant, type Perfume,
+} from "@/content/producto";
+import { useCarrito } from "./Carrito";
+import { IcoCheck, IcoWhatsapp } from "./Iconos";
+
+type Modo = "botella" | "decant";
+const pestanas = [["notas", "Notas olfativas"], ["desc", "Descripción"], ["decant", "Sobre los decants"], ["resenas", "Reseñas"]] as const;
+
+export default function DetallePerfume({ p }: { p: Perfume }) {
+  const { agregar } = useCarrito();
+  const nombre = nombreCompleto(p);
+  const fotos = [...p.fotos, ...perfumes.filter((x) => x.id !== p.id).map((x) => x.fotos[0])].slice(0, 4);
+
+  const [fotoActual, setFotoActual] = useState(0);
+  const [modo, setModo] = useState<Modo>("botella");
+  const [ml, setMl] = useState(100);
+  const [cantidad, setCantidad] = useState(1);
+  const [pestana, setPestana] = useState<string>("notas");
+
+  const opciones = p.kit
+    ? [{ ml: 5, etiqueta: "3 × 5 ML", precio: p.precio }]
+    : modo === "botella"
+      ? [50, 100].map((m) => ({ ml: m, etiqueta: `${m} ML`, precio: precioBotella(p, m) }))
+      : [3, 5, 10].map((m) => ({ ml: m, etiqueta: `${m} ML`, precio: precioDecant(p, m) }));
+  const actual = opciones.find((o) => o.ml === ml) ?? opciones[opciones.length - 1];
+  const enOferta = modo === "botella" && actual.ml === 100 && !!p.antes;
+  const variante = p.kit ? "Kit 3 × 5 ML" : `${modo === "botella" ? "Botella" : "Decant"} ${actual.etiqueta}`;
+  const mensaje = `Hola NOVA ESSENCE, quiero comprar: ${cantidad} × ${nombre} (${variante}) — ${precio(actual.precio * cantidad)}`;
+
+  const cambiarModo = (m: Modo) => { setModo(m); setMl(m === "botella" ? 100 : 5); };
+
+  return (
+    <>
+      <div className="pdp">
+        <div className="gallery">
+          <div className="main">
+            {p.antes && <span className="tag">Oferta</span>}
+            <img src={foto(fotos[fotoActual], 1100)} alt={nombre} />
+          </div>
+          <div className="thumbs">
+            {fotos.map((id, i) => (
+              <button key={id} aria-label={`Ver imagen ${i + 1}`} className={i === fotoActual ? "on" : ""} onClick={() => setFotoActual(i)}>
+                <img src={foto(id, 300)} alt="" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="info">
+          <div className="brand">{p.marca}</div>
+          <h1>{nombre}</h1>
+          <div className="rating"><span className="stars" aria-hidden>★★★★★</span><span>{p.tipo}</span></div>
+          <div className="pills">{p.notas.map((n) => <span key={n} className="pill">{n}</span>)}</div>
+
+          {!p.kit && (
+            <div>
+              <div className="opt-label">Presentación</div>
+              <div className="seg" role="group" aria-label="Presentación">
+                <button className={modo === "botella" ? "on" : ""} aria-pressed={modo === "botella"} onClick={() => cambiarModo("botella")}>
+                  Botella completa<small>Original sellada</small>
+                </button>
+                <button className={modo === "decant" ? "on" : ""} aria-pressed={modo === "decant"} onClick={() => cambiarModo("decant")}>
+                  Decant<small>Muestra en atomizador</small>
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div>
+            <div className="opt-label">Tamaño <span>{modo === "decant" ? "· atomizador de vidrio" : ""}</span></div>
+            <div className="chips" role="group" aria-label="Tamaño">
+              {opciones.map((o) => (
+                <button key={o.ml} className={o.ml === actual.ml ? "on" : ""} aria-pressed={o.ml === actual.ml} onClick={() => setMl(o.ml)}>{o.etiqueta}</button>
+              ))}
+            </div>
+          </div>
+
+          <div className="pdp-price">
+            <b className={enOferta ? "sale" : ""}>{precio(actual.precio)}</b>
+            {enOferta && p.antes && <s>{precio(p.antes)}</s>}
+            <em>{variante}</em>
+          </div>
+
+          <div className="buy">
+            <div className="qty">
+              <button aria-label="Menos" onClick={() => setCantidad(Math.max(1, cantidad - 1))}>−</button>
+              <span>{cantidad}</span>
+              <button aria-label="Más" onClick={() => setCantidad(cantidad + 1)}>+</button>
+            </div>
+            <button
+              className="btn btn-dark"
+              onClick={() => agregar({ id: p.id, nombre, variante, precio: actual.precio, cantidad, foto: p.fotos[0] })}
+            >
+              Agregar al carrito
+            </button>
+          </div>
+          <a className="btn btn-wa" href={enlaceWhatsapp(mensaje)} target="_blank" rel="noopener noreferrer">
+            <IcoWhatsapp width={20} height={20} fill="#fff" /> Comprar por WhatsApp
+          </a>
+
+          <ul className="assure">
+            <li><IcoCheck />Producto 100% original, con garantía de autenticidad</li>
+            <li><IcoCheck />Envío a todo el país en 2 a 5 días hábiles</li>
+            <li><IcoCheck />Paga al recibir (contra entrega)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="tabs" role="tablist">
+        {pestanas.map(([id, t]) => (
+          <button key={id} role="tab" aria-selected={pestana === id} className={pestana === id ? "on" : ""} onClick={() => setPestana(id)}>{t}</button>
+        ))}
+      </div>
+      {pestana === "notas" && (
+        <div className="panel on">
+          <div className="pyramid">
+            <div className="layer"><small>Salida</small><h4>Primeros minutos</h4><p>{p.salida}</p></div>
+            <div className="layer"><small>Corazón</small><h4>Primeras horas</h4><p>{p.corazon}</p></div>
+            <div className="layer"><small>Fondo</small><h4>Lo que perdura</h4><p>{p.fondo}</p></div>
+          </div>
+          {!p.kit && (
+            <div className="meters">
+              <div className="meter"><span>Duración</span><div className="bar"><i style={{ width: `${p.duracion}%` }} /></div></div>
+              <div className="meter"><span>Estela</span><div className="bar"><i style={{ width: `${p.estela}%` }} /></div></div>
+              <div className="meter"><span>Ideal para</span><div style={{ marginTop: 4 }}>{p.temporada}</div></div>
+            </div>
+          )}
+        </div>
+      )}
+      {pestana === "desc" && <div className="panel on"><p style={{ maxWidth: 720, fontSize: 17, color: "#444" }}>{p.descripcion}</p></div>}
+      {pestana === "decant" && (
+        <div className="panel on">
+          <p style={{ maxWidth: 720, fontSize: 17, color: "#444" }}>
+            Nuestros decants se envasan a partir del frasco original en atomizadores de vidrio, rotulados con el nombre de la fragancia. Son ideales para probar un perfume varios días antes de comprar la botella, o para llevar en el bolso.
+          </p>
+        </div>
+      )}
+      {pestana === "resenas" && (
+        <div className="panel on"><p style={{ color: "var(--muted)" }}>Aún no hay reseñas para este producto. ¡Sé el primero en opinar después de tu compra!</p></div>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,51 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { perfumes } from "@/content/producto";
+import TarjetaPerfume from "./TarjetaPerfume";
+import { IcoDer, IcoIzq } from "./Iconos";
+
+export type Filtro = "todos" | "hombre" | "mujer" | "ofertas";
+const filtros: [Filtro, string][] = [["todos", "Todos"], ["hombre", "Hombre"], ["mujer", "Mujer"], ["ofertas", "Ofertas"]];
+
+export default function MasVendidos() {
+  const [filtro, setFiltro] = useState<Filtro>("todos");
+  const riel = useRef<HTMLDivElement>(null);
+
+  // Las categorías de arriba (Hombres / Mujeres) cambian este filtro.
+  useEffect(() => {
+    const f = (e: Event) => setFiltro((e as CustomEvent<Filtro>).detail);
+    window.addEventListener("nova:filtro", f);
+    return () => window.removeEventListener("nova:filtro", f);
+  }, []);
+
+  const lista = perfumes.filter((p) =>
+    filtro === "todos" ? true : filtro === "ofertas" ? !!p.antes : p.genero === filtro,
+  );
+  const mover = (dir: number) => riel.current?.scrollBy({ left: dir * riel.current.clientWidth * 0.8, behavior: "smooth" });
+
+  return (
+    <section id="mas-vendidos" style={{ paddingTop: 0 }}>
+      <div className="wrap">
+        <div className="head-row">
+          <div>
+            <div className="eyebrow">Favoritos de nuestros clientes</div>
+            <h2 className="h2">Más vendidos</h2>
+          </div>
+          <div className="filters">
+            {filtros.map(([f, t]) => (
+              <button key={f} className={filtro === f ? "on" : ""} aria-pressed={filtro === f} onClick={() => setFiltro(f)}>{t}</button>
+            ))}
+          </div>
+        </div>
+        <div className="rail-wrap">
+          <button className="arrow prev" aria-label="Productos anteriores" onClick={() => mover(-1)}><IcoIzq /></button>
+          <div className="rail" ref={riel}>
+            {lista.map((p) => <TarjetaPerfume key={p.id} p={p} />)}
+          </div>
+          <button className="arrow next" aria-label="Más productos" onClick={() => mover(1)}><IcoDer /></button>
+        </div>
+      </div>
+    </section>
+  );
+}
