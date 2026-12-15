@@ -13,11 +13,14 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 
 ## Link publicado
 
-(Se completa en la Capa 1)
+https://nova-essence.vercel.app
 
 ## Prompts
 
 Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 ## Notas
+
+- Tienda publicada en Vercel (proyecto `nova-essence`). Falta poner el WhatsApp real y los precios reales en `src/content/producto.ts`.
+- Falta hacer la ficha del producto con `/ficha-de-producto`.
 
