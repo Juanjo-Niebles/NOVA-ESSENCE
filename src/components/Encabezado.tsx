@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { foto, nombreCompleto, perfumes, precio, producto } from "@/content/producto";
 import { useCarrito } from "./Carrito";
 import FiltroLink from "./FiltroLink";
@@ -21,7 +22,8 @@ const menu: [string, string][] = [
 ];
 
 export default function Encabezado() {
-  const { items, abrir, favoritos, abrirFavoritos, avisar } = useCarrito();
+  const { items, abrir, favoritos, abrirFavoritos } = useCarrito();
+  const { user } = useAuth();
   const router = useRouter();
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [buscar, setBuscar] = useState(false);
@@ -48,7 +50,12 @@ export default function Encabezado() {
           </Link>
           <div className="icons">
             <button className="icon-btn" aria-label="Buscar" aria-expanded={buscar} onClick={() => (buscar ? cerrarBusqueda() : setBuscar(true))}><IcoBuscar /></button>
-            <button className="icon-btn" aria-label="Mi cuenta" onClick={() => avisar("Muy pronto podrás entrar con Google para ver tus pedidos y favoritos")}><IcoUsuario /></button>
+            {user ? (
+              <Link className="icon-btn icon-cuenta" href="/mi-cuenta" aria-label="Mi cuenta"><IcoUsuario /><span className="cuenta-nombre">{user.firstName || "Mi cuenta"}</span></Link>
+            ) : (
+              /* Enlace normal (no Link) para que el inicio de sesión empiece al tocarlo */
+              <a className="icon-btn" href="/sign-in" aria-label="Iniciar sesión"><IcoUsuario /></a>
+            )}
             <button className="icon-btn" aria-label="Favoritos" onClick={abrirFavoritos}>
               <IcoCorazon />
               {favoritos.length > 0 && <span className="badge">{favoritos.length}</span>}

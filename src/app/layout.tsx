@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 import { producto } from "@/content/producto";
+import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
 import { CarritoProvider } from "@/components/Carrito";
 import Encabezado from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
@@ -27,11 +28,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={`${cormorant.variable} ${jost.variable}`}>
       <body>
-        <CarritoProvider>
-          <Encabezado />
-          {children}
-          <PiePagina />
-        </CarritoProvider>
+        <AuthKitProvider>
+          <CarritoProvider>
+            <Encabezado />
+            {children}
+            <PiePagina />
+          </CarritoProvider>
+        </AuthKitProvider>
       </body>
     </html>
   );

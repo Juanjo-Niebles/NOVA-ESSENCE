@@ -3,7 +3,7 @@
 Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver dónde vas.
 
 - [x] Capa 0 · La idea — `/ficha-de-producto`
-- [ ] Capa 1 · Mi producto en internet — `/capa-1-mi-landing`
+- [x] Capa 1 · Mi producto en internet — `/capa-1-mi-landing`
 - [ ] Capa 2 · Cuentas de usuario (WorkOS) — `/capa-2-cuentas`
 - [ ] Pantalla principal (tiempo de producto) — `/coding-agent`
 - [ ] Capa 3 · Datos reales (Supabase) — `/capa-3-datos`
@@ -23,4 +23,5 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 - Tienda publicada en Vercel (proyecto `nova-essence`). Falta poner el WhatsApp real y los precios reales en `src/content/producto.ts`.
 - Ficha del producto lista (FICHA.md).
+- Capa 2: login con WorkOS (Google o correo) en modo sin llave secreta, ambiente Staging de WorkOS. Página privada /mi-cuenta con favoritos. Falta: pedidos (Capa 3).
 

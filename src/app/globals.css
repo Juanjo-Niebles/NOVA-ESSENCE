@@ -451,3 +451,18 @@ img[src^="/perfumes/"]{object-fit:contain !important;background:#fff}
   .hero-precio{font-size:17px !important}
   .hero-precio s{font-size:13px}
 }
+
+/* ============ Mi cuenta ============ */
+.cuenta{max-width:1000px}
+.cuenta-titulo{font-family:var(--serif);font-weight:500;font-size:44px;margin:6px 0 4px}
+.cuenta-correo{color:var(--muted,#777);margin-bottom:32px}
+.cuenta-bloque{border-top:1px solid var(--line,#e5e5e5);padding:28px 0}
+.cuenta-bloque h2{font-family:var(--serif);font-weight:500;font-size:26px;margin-bottom:16px}
+.cuenta-vacio{color:var(--muted,#777)}
+.cuenta-vacio a{text-decoration:underline;color:var(--ink)}
+.cuenta-favs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cuenta-cargando{padding:60px 0;text-align:center;color:var(--muted,#777)}
+.cuenta-nombre{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-left:4px}
+@media (max-width:900px){.cuenta-favs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:520px){.cuenta-titulo{font-size:32px}.cuenta-nombre{display:none}}
+.icon-cuenta{width:auto !important;padding:0 6px}
