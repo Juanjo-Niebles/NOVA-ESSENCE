@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { useAuth } from "@workos-inc/authkit-nextjs/components";
+import { cambiarFavorito, guardarFavoritos, guardarPedido, obtenerFavoritos } from "@/app/acciones";
 import { enlaceWhatsapp, foto, nombreCompleto, perfumes, precio } from "@/content/producto";
 import { IcoCerrar, IcoWhatsapp } from "./Iconos";
 
@@ -34,6 +36,8 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
   const [aviso, setAviso] = useState("");
   const cargado = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const { user } = useAuth();
+  const userId = user?.id;
 
   // El carrito y los favoritos se guardan en el navegador para no perderlos al cambiar de página.
   useEffect(() => {
@@ -52,6 +56,24 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (cargado.current) localStorage.setItem("nova-favs", JSON.stringify(favoritos));
   }, [favoritos]);
+
+  // Con sesión iniciada, los favoritos viven en Supabase: se juntan los del navegador con los de la cuenta.
+  useEffect(() => {
+    if (!userId) return;
+    let vigente = true;
+    (async () => {
+      try {
+        const locales: string[] = JSON.parse(localStorage.getItem("nova-favs") || "[]");
+        const enCuenta = (await obtenerFavoritos()) ?? [];
+        const faltan = locales.filter((id) => !enCuenta.includes(id));
+        if (faltan.length) await guardarFavoritos(faltan);
+        if (vigente) setFavoritos([...enCuenta, ...faltan]);
+      } catch {}
+    })();
+    return () => {
+      vigente = false;
+    };
+  }, [userId]);
 
   const avisar = (mensaje: string) => {
     setAviso(mensaje);
@@ -73,10 +95,25 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
     const quitarlo = favoritos.includes(id);
     setFavoritos((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
     avisar(quitarlo ? "Quitado de favoritos" : "Guardado en favoritos ♡");
+    if (userId) cambiarFavorito(id, !quitarlo).catch(() => avisar("No pudimos guardar el favorito en tu cuenta"));
   };
   const listaFavoritos = favoritos.map((id) => perfumes.find((p) => p.id === id)).filter((p) => p !== undefined);
 
   const total = items.reduce((s, i) => s + i.cantidad * i.precio, 0);
+
+  // Al finalizar por WhatsApp: con sesión, el pedido se guarda en Mi cuenta y el carrito queda vacío.
+  const finalizar = () => {
+    if (!userId || items.length === 0) return;
+    const pedido = items.map(({ id, variante, cantidad }) => ({ id, variante, cantidad }));
+    guardarPedido(pedido)
+      .then((ok) => {
+        if (!ok) return;
+        setItems([]);
+        setAbierto(false);
+        avisar("Pedido guardado en Mi cuenta ✓");
+      })
+      .catch(() => avisar("Tu pedido se envió por WhatsApp, pero no pudimos guardarlo en tu cuenta"));
+  };
   const mensaje =
     "Hola NOVA ESSENCE, quiero hacer este pedido:\n" +
     items.map((i) => `• ${i.cantidad} × ${i.nombre} (${i.variante}) — ${precio(i.precio)}`).join("\n") +
@@ -141,9 +178,12 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
         </div>
         <div className="drawer-foot">
           <div className="total"><span>Subtotal</span><b>{precio(total)}</b></div>
-          <a className="btn btn-wa" href={enlaceWhatsapp(mensaje)} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-wa" href={enlaceWhatsapp(mensaje)} target="_blank" rel="noopener noreferrer" onClick={finalizar}>
             <IcoWhatsapp width={20} height={20} fill="#fff" /> Finalizar pedido por WhatsApp
           </a>
+          {!userId && items.length > 0 && (
+            <p className="drawer-nota"><a href="/sign-in">Inicia sesión</a> para guardar tus pedidos en Mi cuenta.</p>
+          )}
           <button className="btn" onClick={() => setAbierto(false)}>Seguir comprando</button>
         </div>
       </aside>

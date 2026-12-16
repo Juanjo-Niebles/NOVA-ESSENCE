@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { signOut, withAuth } from "@workos-inc/authkit-nextjs";
 import MisFavoritos from "@/components/MisFavoritos";
+import { precio } from "@/content/producto";
+import { pedidosDe } from "@/lib/pedidos";
 
 export const metadata: Metadata = { title: "Mi cuenta · NOVA ESSENCE" };
 
@@ -20,8 +22,12 @@ export default function MiCuenta() {
 
 async function Contenido() {
   // Si no ha iniciado sesión, WorkOS lo manda a entrar primero.
-  const { user } = await withAuth({ ensureSignedIn: true });
+  const { user, accessToken } = await withAuth({ ensureSignedIn: true });
   const nombre = user.firstName || user.email.split("@")[0];
+  // Si la base de datos falla, la página sigue funcionando y avisa.
+  const pedidos = await pedidosDe(user.id, accessToken).catch(() => null);
+  const fecha = (iso: string) =>
+    new Date(iso).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Bogota" });
 
   return (
     <>
@@ -36,7 +42,28 @@ async function Contenido() {
 
       <section className="cuenta-bloque">
         <h2>Mis pedidos</h2>
-        <p className="cuenta-vacio">Muy pronto verás aquí tus pedidos. Por ahora los pedidos llegan por WhatsApp.</p>
+        {pedidos === null ? (
+          <p className="cuenta-vacio">No pudimos cargar tus pedidos en este momento. Intenta de nuevo en un rato.</p>
+        ) : pedidos.length === 0 ? (
+          <p className="cuenta-vacio">Aún no tienes pedidos. Cuando finalices uno por WhatsApp con tu sesión iniciada, aparecerá aquí.</p>
+        ) : (
+          <ul className="pedidos">
+            {pedidos.map((p) => (
+              <li key={p.id} className="pedido">
+                <div className="pedido-top">
+                  <span>Pedido #{p.id} · {fecha(p.created_at)}</span>
+                  <span className={`estado estado-${p.estado}`}>{p.estado}</span>
+                </div>
+                <ul className="pedido-items">
+                  {p.items.map((i, k) => (
+                    <li key={k}>{i.cantidad} × {i.perfume} <em>({i.variante})</em> · {precio(i.precio * i.cantidad)}</li>
+                  ))}
+                </ul>
+                <div className="pedido-total">Total: <b>{precio(p.total)}</b></div>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <form

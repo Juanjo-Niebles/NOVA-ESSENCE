@@ -466,3 +466,12 @@ img[src^="/perfumes/"]{object-fit:contain !important;background:#fff}
 @media (max-width:900px){.cuenta-favs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:520px){.cuenta-titulo{font-size:32px}.cuenta-nombre{display:none}}
 .icon-cuenta{width:auto !important;padding:0 6px}
+.drawer-nota{font-size:13px;color:var(--muted);text-align:center;margin:-2px 0 2px}.drawer-nota a{text-decoration:underline;color:var(--ink)}
+.pedidos{list-style:none;padding:0;display:grid;gap:14px}
+.pedido{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--card)}
+.pedido-top{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:8px}
+.estado{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--pill-bg);color:var(--pill-ink)}
+.estado-entregado{background:#e3f3e6;color:#1b5e20}.estado-cancelado{background:#fbe4e4;color:var(--sale)}
+.pedido-items{list-style:none;padding:0;font-size:15px;display:grid;gap:4px}
+.pedido-items em{color:var(--muted);font-style:normal}
+.pedido-total{margin-top:10px;text-align:right}
