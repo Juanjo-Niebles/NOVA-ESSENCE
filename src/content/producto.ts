@@ -9,8 +9,8 @@ export const producto = {
     "Para quienes aman las fragancias y no quieren comprar a ciegas: prueba primero en decant y luego lleva la botella completa.",
   botonPrincipal: "Comprar ahora",
   anuncio: "ENVÍOS A TODO EL PAÍS · 100% ORIGINALES · PAGA CONTRA ENTREGA",
-  // TODO: reemplazar por el WhatsApp real (código de país + número, sin espacios ni +).
-  whatsapp: "570000000000",
+  // WhatsApp de la tienda: código de Colombia (57) + número, sin espacios ni +.
+  whatsapp: "573107770495",
   colores: {
     principal: "#141414",
     secundario: "#6b4f2e",
