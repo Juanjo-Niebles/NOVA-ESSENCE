@@ -101,18 +101,18 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
 
   const total = items.reduce((s, i) => s + i.cantidad * i.precio, 0);
 
-  // Al finalizar por WhatsApp: con sesión, el pedido se guarda en Mi cuenta y el carrito queda vacío.
+  // Al finalizar por WhatsApp, TODO pedido se guarda en Supabase (con sesión, también se ve en Mi cuenta).
   const finalizar = () => {
-    if (!userId || items.length === 0) return;
+    if (items.length === 0) return;
     const pedido = items.map(({ id, variante, cantidad }) => ({ id, variante, cantidad }));
     guardarPedido(pedido)
       .then((ok) => {
         if (!ok) return;
         setItems([]);
         setAbierto(false);
-        avisar("Pedido guardado en Mi cuenta ✓");
+        avisar(userId ? "Pedido guardado en Mi cuenta ✓" : "Pedido registrado ✓");
       })
-      .catch(() => avisar("Tu pedido se envió por WhatsApp, pero no pudimos guardarlo en tu cuenta"));
+      .catch(() => avisar("Tu pedido se envió por WhatsApp, pero no pudimos registrarlo"));
   };
   const mensaje =
     "Hola NOVA ESSENCE, quiero hacer este pedido:\n" +
@@ -182,7 +182,7 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
             <IcoWhatsapp width={20} height={20} fill="#fff" /> Finalizar pedido por WhatsApp
           </a>
           {!userId && items.length > 0 && (
-            <p className="drawer-nota"><a href="/sign-in">Inicia sesión</a> para guardar tus pedidos en Mi cuenta.</p>
+            <p className="drawer-nota"><a href="/sign-in">Inicia sesión</a> para ver tus pedidos en Mi cuenta.</p>
           )}
           <button className="btn" onClick={() => setAbierto(false)}>Seguir comprando</button>
         </div>

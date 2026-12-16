@@ -24,4 +24,4 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 - Tienda publicada en Vercel (proyecto `nova-essence`). Falta poner el WhatsApp real y los precios reales en `src/content/producto.ts`.
 - Ficha del producto lista (FICHA.md).
 - Capa 2: login con WorkOS (Google o correo) en modo sin llave secreta, ambiente Staging de WorkOS. Página privada /mi-cuenta con favoritos.
-- Capa 3: Supabase (proyecto nova-essence, São Paulo) con tablas pedidos y favoritos. Sin llave secreta: Supabase confía en el pase de WorkOS (Third-Party Auth) y cada tabla tiene candado por persona (RLS). Los pedidos se guardan al tocar "Finalizar pedido por WhatsApp" con sesión iniciada. No se guardan nombre ni celular.
+- Capa 3: Supabase (proyecto nova-essence, São Paulo) con tablas pedidos y favoritos. Sin llave secreta: Supabase confía en el pase de WorkOS (Third-Party Auth) y cada tabla tiene candado por persona (RLS). Todos los pedidos se guardan al tocar "Finalizar pedido por WhatsApp": con sesión, a nombre de la persona (se ven en Mi cuenta); sin sesión, sin dueño (solo se pueden crear, no leer). No se guardan nombre ni celular.
