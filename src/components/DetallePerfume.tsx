@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import {
-  enlaceWhatsapp, foto, nombreCompleto, perfumes, precio, precioDecant, type Perfume,
+  enlaceWhatsapp, foto, nombreCompleto, precio, precioDecant, type Perfume,
 } from "@/content/producto";
 import { useCarrito } from "./Carrito";
 import { IcoCheck, IcoCorazon, IcoWhatsapp } from "./Iconos";
@@ -15,7 +15,8 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
   const { agregar, favoritos, alternarFavorito } = useCarrito();
   const fav = favoritos.includes(p.id);
   const nombre = nombreCompleto(p);
-  const fotos = [...p.fotos, ...perfumes.filter((x) => x.id !== p.id).map((x) => x.fotos[0])].slice(0, 4);
+  // Solo las fotos de este perfume.
+  const fotos = p.fotos;
 
   const [fotoActual, setFotoActual] = useState(0);
   const [modo, setModo] = useState<Modo>("botella");
@@ -41,13 +42,15 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
             {p.antes && <span className="tag">Oferta</span>}
             <img src={foto(fotos[fotoActual], 1100)} alt={nombre} />
           </div>
-          <div className="thumbs">
-            {fotos.map((id, i) => (
-              <button key={id} aria-label={`Ver imagen ${i + 1}`} className={i === fotoActual ? "on" : ""} onClick={() => setFotoActual(i)}>
-                <img src={foto(id, 300)} alt="" />
-              </button>
-            ))}
-          </div>
+          {fotos.length > 1 && (
+            <div className="thumbs">
+              {fotos.map((id, i) => (
+                <button key={id} aria-label={`Ver imagen ${i + 1}`} className={i === fotoActual ? "on" : ""} onClick={() => setFotoActual(i)}>
+                  <img src={foto(id, 300)} alt="" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="info">
