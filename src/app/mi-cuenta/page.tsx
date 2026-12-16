@@ -59,6 +59,9 @@ async function Contenido() {
                     <li key={k}>{i.cantidad} × {i.perfume} <em>({i.variante})</em> · {precio(i.precio * i.cantidad)}</li>
                   ))}
                 </ul>
+                {p.direccion && (
+                  <p className="pedido-dir">Entrega: {p.direccion}{p.info_extra ? ` · ${p.info_extra}` : ""}</p>
+                )}
                 <div className="pedido-total">Total: <b>{precio(p.total)}</b></div>
               </li>
             ))}

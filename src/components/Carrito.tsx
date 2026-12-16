@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { cambiarFavorito, guardarFavoritos, guardarPedido, obtenerFavoritos } from "@/app/acciones";
@@ -34,6 +34,9 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
   const abierto = panel === "carrito";
   const setAbierto = (v: boolean) => setPanel(v ? "carrito" : null);
   const [aviso, setAviso] = useState("");
+  const [direccion, setDireccion] = useState("");
+  const [infoExtra, setInfoExtra] = useState("");
+  const campoDireccion = useRef<HTMLInputElement>(null);
   const cargado = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const { user } = useAuth();
@@ -102,13 +105,22 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
   const total = items.reduce((s, i) => s + i.cantidad * i.precio, 0);
 
   // Al finalizar por WhatsApp, TODO pedido se guarda en Supabase (con sesión, también se ve en Mi cuenta).
-  const finalizar = () => {
+  const finalizar = (e: MouseEvent) => {
     if (items.length === 0) return;
+    // La dirección es obligatoria para poder entregar el pedido.
+    if (direccion.trim().length < 5) {
+      e.preventDefault();
+      avisar("Escribe tu dirección de entrega");
+      campoDireccion.current?.focus();
+      return;
+    }
     const pedido = items.map(({ id, variante, cantidad }) => ({ id, variante, cantidad }));
-    guardarPedido(pedido)
+    guardarPedido(pedido, { direccion, infoExtra })
       .then((ok) => {
         if (!ok) return;
         setItems([]);
+        setDireccion("");
+        setInfoExtra("");
         setAbierto(false);
         avisar(userId ? "Pedido guardado en Mi cuenta ✓" : "Pedido registrado ✓");
       })
@@ -117,7 +129,9 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
   const mensaje =
     "Hola NOVA ESSENCE, quiero hacer este pedido:\n" +
     items.map((i) => `• ${i.cantidad} × ${i.nombre} (${i.variante}) — ${precio(i.precio)}`).join("\n") +
-    `\nTotal: ${precio(total)}`;
+    `\nTotal: ${precio(total)}` +
+    (direccion.trim() ? `\nDirección: ${direccion.trim()}` : "") +
+    (infoExtra.trim() ? `\nInfo extra: ${infoExtra.trim()}` : "");
 
   return (
     <CarritoCtx.Provider value={{ items, agregar, quitar, abrir: () => setAbierto(true), favoritos, alternarFavorito, abrirFavoritos: () => setPanel("favoritos"), avisar }}>
@@ -178,6 +192,18 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
         </div>
         <div className="drawer-foot">
           <div className="total"><span>Subtotal</span><b>{precio(total)}</b></div>
+          {items.length > 0 && (
+            <div className="entrega">
+              <label>
+                Dirección de entrega *
+                <input ref={campoDireccion} value={direccion} onChange={(e) => setDireccion(e.target.value)} maxLength={200} placeholder="Ej: Calle 10 # 20-30, Barrio, Ciudad" autoComplete="street-address" />
+              </label>
+              <label>
+                Información extra
+                <input value={infoExtra} onChange={(e) => setInfoExtra(e.target.value)} maxLength={200} placeholder="Ej: Conjunto, torre, apto, casa…" />
+              </label>
+            </div>
+          )}
           <a className="btn btn-wa" href={enlaceWhatsapp(mensaje)} target="_blank" rel="noopener noreferrer" onClick={finalizar}>
             <IcoWhatsapp width={20} height={20} fill="#fff" /> Finalizar pedido por WhatsApp
           </a>

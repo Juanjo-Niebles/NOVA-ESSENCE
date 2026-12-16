@@ -475,3 +475,8 @@ img[src^="/perfumes/"]{object-fit:contain !important;background:#fff}
 .pedido-items{list-style:none;padding:0;font-size:15px;display:grid;gap:4px}
 .pedido-items em{color:var(--muted);font-style:normal}
 .pedido-total{margin-top:10px;text-align:right}
+.entrega{display:grid;gap:8px}
+.entrega label{display:grid;gap:4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.entrega input{font:inherit;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fff}
+.entrega input:focus{outline:none;border-color:var(--ink)}
+.pedido-dir{margin-top:8px;font-size:14px;color:var(--muted)}

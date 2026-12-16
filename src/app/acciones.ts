@@ -48,8 +48,11 @@ type ItemPedido = { id: string; variante: string; cantidad: number };
 
 /** Guarda TODOS los pedidos: con sesión, a nombre de la persona; sin sesión, sin dueño.
  *  Los precios se calculan aquí con el catálogo (no se confía en lo que manda el navegador). */
-export async function guardarPedido(items: ItemPedido[]): Promise<boolean> {
+export async function guardarPedido(items: ItemPedido[], entrega: { direccion: string; infoExtra?: string }): Promise<boolean> {
   const { user, accessToken } = await withAuth();
+  const direccion = String(entrega?.direccion ?? "").trim().slice(0, 200);
+  const info_extra = String(entrega?.infoExtra ?? "").trim().slice(0, 200) || null;
+  if (direccion.length < 5) return false;
 
   const limpios = items.slice(0, 30).flatMap((i) => {
     const p = perfumes.find((x) => x.id === i.id);
@@ -65,8 +68,8 @@ export async function guardarPedido(items: ItemPedido[]): Promise<boolean> {
 
   const total = limpios.reduce((s, i) => s + i.precio * i.cantidad, 0);
   const { error } = user
-    ? await supabaseDe(accessToken).from("pedidos").insert({ user_id: user.id, items: limpios, total })
-    : await supabaseDe().from("pedidos").insert({ items: limpios, total });
+    ? await supabaseDe(accessToken).from("pedidos").insert({ user_id: user.id, items: limpios, total, direccion, info_extra })
+    : await supabaseDe().from("pedidos").insert({ items: limpios, total, direccion, info_extra });
   if (error) throw new Error("No pudimos guardar tu pedido");
   return true;
 }
