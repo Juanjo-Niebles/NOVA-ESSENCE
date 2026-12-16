@@ -444,3 +444,10 @@ img[src^="/perfumes/"]{object-fit:contain !important;background:#fff}
   .hero-navidad p{font-size:14px;margin-bottom:16px}
   .hero-navidad .actions .btn{font-size:11px;padding:0 8px}
 }
+/* Promo Kit Regalo */
+.hero-precio{font-size:20px !important;font-weight:600;opacity:1 !important}
+.hero-precio s{font-weight:400;font-size:16px;opacity:.75;margin-left:6px}
+@media (max-width:520px){
+  .hero-precio{font-size:17px !important}
+  .hero-precio s{font-size:13px}
+}

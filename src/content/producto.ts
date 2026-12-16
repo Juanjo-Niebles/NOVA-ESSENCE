@@ -17,6 +17,14 @@ export const producto = {
   },
 };
 
+// Promo de Navidad: Kit Regalo con 3 decants de 5 ML a elección.
+// PRECIO DE EJEMPLO: reemplazar por el real.
+export const kitRegalo = {
+  precio: 99000,
+  antes: 120000,
+  foto: "1622952826417-6212791163ab", // frascos pequeños de muestra (Unsplash)
+};
+
 export type Genero = "hombre" | "mujer" | "unisex";
 export type Coleccion = "arabe" | "disenador";
 

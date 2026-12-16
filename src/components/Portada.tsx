@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { foto, nombreCompleto, perfumes, precio } from "@/content/producto";
+import { enlaceWhatsapp, foto, kitRegalo, nombreCompleto, perfumes, precio } from "@/content/producto";
 import { IcoDer, IcoIzq } from "./Iconos";
 
 // Portada de Navidad: un perfume por diapositiva sobre un fondo navideño (fotos gratuitas de Unsplash).
@@ -14,27 +14,34 @@ const diapositivas = [
   { perfume: "valentino-uomo-born-in-roma-intense", fondo: "1765378438159-35340697fc35", titulo: "La noche más elegante del año", corto: "Valentino Uomo" },
 ].map((d) => ({ ...d, p: perfumes.find((x) => x.id === d.perfume)! }));
 
+// Cuarta diapositiva: promo del Kit Regalo (3 decants).
+const promo = { id: "kit-regalo", fondo: "1602522946558-35609654253d" };
+const mensajeKit = `Hola NOVA ESSENCE, quiero el Kit Regalo Navidad de 3 decants de 5 ML (${precio(kitRegalo.precio)}). Los perfumes que elijo son: `;
+const fondos = [...diapositivas.map((s) => ({ id: s.perfume, fondo: s.fondo })), promo];
+const total = fondos.length;
+
 export default function Portada() {
   const [actual, setActual] = useState(0);
-  const d = diapositivas[actual];
+  const d = diapositivas[actual]; // undefined en la diapositiva de la promo
 
   // Cambia de diapositiva sola cada 6 segundos.
   useEffect(() => {
-    const t = setTimeout(() => setActual((a) => (a + 1) % diapositivas.length), 6000);
+    const t = setTimeout(() => setActual((a) => (a + 1) % total), 6000);
     return () => clearTimeout(t);
   }, [actual]);
 
-  const ir = (n: number) => setActual((n + diapositivas.length) % diapositivas.length);
+  const ir = (n: number) => setActual((n + total) % total);
 
   return (
     <div className="hero hero-navidad" aria-roledescription="carrusel">
-      {diapositivas.map((s, i) => (
-        <div key={s.perfume} className={`slide${i === actual ? " on" : ""}`}>
+      {fondos.map((s, i) => (
+        <div key={s.id} className={`slide${i === actual ? " on" : ""}`}>
           <img src={foto(s.fondo, 1800)} alt="" />
         </div>
       ))}
       <div className="hero-copy">
         <div className="wrap">
+          {d ? (
           <div className="inner" key={d.perfume}>
             <div className="eyebrow">Edición Navidad</div>
             <h1>{d.titulo}</h1>
@@ -53,13 +60,33 @@ export default function Portada() {
               <a className="btn btn-light" href="#decants">Ver decants</a>
             </div>
           </div>
+          ) : (
+          <div className="inner" key={promo.id}>
+            <div className="eyebrow">Promo Navidad</div>
+            <h1>Kit Regalo: 3 decants</h1>
+            <div className="hero-pick">
+              <a href={enlaceWhatsapp(mensajeKit)} target="_blank" rel="noopener noreferrer" className="hero-card" aria-label="Pedir el Kit Regalo por WhatsApp">
+                <img src={foto(kitRegalo.foto, 700)} alt="Tres frascos pequeños de perfume" />
+              </a>
+              <div className="hero-pick-txt">
+                <b>3 decants de 5 ML a elección</b>
+                <span className="hero-precio">{precio(kitRegalo.precio)} <s>{precio(kitRegalo.antes)}</s></span>
+              </div>
+            </div>
+            <p>El regalo perfecto para que prueben tres fragancias antes de elegir la suya.</p>
+            <div className="actions">
+              <a className="btn btn-wa" href={enlaceWhatsapp(mensajeKit)} target="_blank" rel="noopener noreferrer">Pedir kit por WhatsApp</a>
+              <a className="btn btn-light" href="#mas-vendidos">Ver perfumes</a>
+            </div>
+          </div>
+          )}
         </div>
       </div>
       <button className="arrow prev" aria-label="Diapositiva anterior" onClick={() => ir(actual - 1)}><IcoIzq /></button>
       <button className="arrow next" aria-label="Diapositiva siguiente" onClick={() => ir(actual + 1)}><IcoDer /></button>
       <div className="hero-dots">
-        {diapositivas.map((s, i) => (
-          <button key={s.perfume} aria-label={`Ir a la diapositiva ${i + 1}`} className={i === actual ? "on" : ""} onClick={() => ir(i)} />
+        {fondos.map((s, i) => (
+          <button key={s.id} aria-label={`Ir a la diapositiva ${i + 1}`} className={i === actual ? "on" : ""} onClick={() => ir(i)} />
         ))}
       </div>
     </div>
