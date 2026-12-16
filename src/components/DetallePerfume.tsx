@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   enlaceWhatsapp, foto, nombreCompleto, precio, precioDecant, type Perfume,
 } from "@/content/producto";
@@ -19,6 +19,13 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
   const fotos = p.fotos;
 
   const [fotoActual, setFotoActual] = useState(0);
+
+  // Las fotos cambian solas cada 7 segundos (si tocas una miniatura, el tiempo vuelve a empezar).
+  useEffect(() => {
+    if (fotos.length < 2) return;
+    const t = setTimeout(() => setFotoActual((a) => (a + 1) % fotos.length), 7000);
+    return () => clearTimeout(t);
+  }, [fotoActual, fotos.length]);
   const [modo, setModo] = useState<Modo>("botella");
   const [ml, setMl] = useState(p.ml);
   const [cantidad, setCantidad] = useState(1);
