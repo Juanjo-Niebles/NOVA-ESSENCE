@@ -3,10 +3,8 @@
 
 import { useEffect, useState } from "react";
 import { medir } from "@/lib/metricas";
-import { urlIngreso } from "@/lib/ingreso";
-import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import {
-  enlaceWhatsapp, foto, nombreCompleto, precio, precioDecant, type Perfume,
+  foto, nombreCompleto, precio, precioDecant, type Perfume,
 } from "@/content/producto";
 import { useCarrito } from "./Carrito";
 import { IcoCheck, IcoCorazon, IcoWhatsapp } from "./Iconos";
@@ -15,8 +13,7 @@ type Modo = "botella" | "decant";
 const pestanas = [["notas", "Notas olfativas"], ["desc", "Descripción"], ["decant", "Sobre los decants"], ["resenas", "Reseñas"]] as const;
 
 export default function DetallePerfume({ p }: { p: Perfume }) {
-  const { agregar, favoritos, alternarFavorito } = useCarrito();
-  const { user } = useAuth();
+  const { agregar, abrir, favoritos, alternarFavorito } = useCarrito();
   const fav = favoritos.includes(p.id);
   const nombre = nombreCompleto(p);
   // Solo las fotos de este perfume.
@@ -46,7 +43,6 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
   const actual = opciones.find((o) => o.ml === ml) ?? opciones[opciones.length - 1];
   const enOferta = modo === "botella" && !!p.antes;
   const variante = `${modo === "botella" ? "Botella" : "Decant"} ${actual.etiqueta}`;
-  const mensaje = `Hola NOVA ESSENCE, quiero comprar: ${cantidad} × ${nombre} (${variante}) — ${precio(actual.precio * cantidad)}`;
 
   const cambiarModo = (m: Modo) => { setModo(m); setMl(m === "botella" ? p.ml : 5); };
 
@@ -122,15 +118,16 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
               Agregar al carrito
             </button>
           </div>
-          {user ? (
-            <a className="btn btn-wa" href={enlaceWhatsapp(mensaje)} target="_blank" rel="noopener noreferrer">
-              <IcoWhatsapp width={20} height={20} fill="#fff" /> Comprar por WhatsApp
-            </a>
-          ) : (
-            <a className="btn btn-wa" href={urlIngreso(`/producto/${p.id}`)}>
-              <IcoWhatsapp width={20} height={20} fill="#fff" /> Inicia sesión para comprar
-            </a>
-          )}
+          {/* Todo pedido pasa por el carrito: ahí se pide la dirección y se guarda en Supabase. */}
+          <button
+            className="btn btn-wa"
+            onClick={() => {
+              agregar({ id: p.id, nombre, variante, precio: actual.precio, cantidad, foto: p.fotos[0] });
+              abrir();
+            }}
+          >
+            <IcoWhatsapp width={20} height={20} fill="#fff" /> Comprar ahora
+          </button>
 
           <ul className="assure">
             <li><IcoCheck />Producto 100% original, con garantía de autenticidad</li>
