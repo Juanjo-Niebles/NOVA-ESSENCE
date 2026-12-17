@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
+import { medir, tipoDe } from "@/lib/metricas";
 import { cambiarFavorito, guardarFavoritos, guardarPedido, obtenerFavoritos } from "@/app/acciones";
 import { enlaceWhatsapp, foto, nombreCompleto, perfumes, precio } from "@/content/producto";
 import { IcoCerrar, IcoWhatsapp } from "./Iconos";
@@ -92,6 +93,7 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
         : [...prev, item];
     });
     avisar(`Agregado: ${item.nombre} · ${item.variante}`);
+    medir("agregado_al_carrito", { perfume_id: item.id, perfume: item.nombre, ...tipoDe(item.variante), cantidad: item.cantidad });
   };
   const quitar = (k: number) => setItems((prev) => prev.filter((_, i) => i !== k));
   const alternarFavorito = (id: string) => {
@@ -115,6 +117,9 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
       return;
     }
     const pedido = items.map(({ id, variante, cantidad }) => ({ id, variante, cantidad }));
+    const decants = items.filter((i) => tipoDe(i.variante).tipo === "decant").reduce((n, i) => n + i.cantidad, 0);
+    const unidades = items.reduce((n, i) => n + i.cantidad, 0);
+    medir("pedido_creado", { total, productos: unidades, decants, botellas: unidades - decants, con_cuenta: Boolean(userId) });
     guardarPedido(pedido, { direccion, infoExtra })
       .then((ok) => {
         if (!ok) return;
