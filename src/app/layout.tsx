@@ -6,6 +6,7 @@ import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
 import { CarritoProvider } from "@/components/Carrito";
 import Encabezado from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
+import AsesoraVoz from "@/components/AsesoraVoz";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Encabezado />
             {children}
             <PiePagina />
+            <AsesoraVoz />
           </CarritoProvider>
         </AuthKitProvider>
       </body>

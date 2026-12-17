@@ -159,7 +159,7 @@ section{padding:72px 0}
 .copy{border-top:1px solid #333;margin-top:44px;padding-top:22px;font-size:13px;color:#999;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* WhatsApp float */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.wa-float{position:fixed;right:22px;bottom:150px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .wa-float svg{width:32px;height:32px;fill:#fff}
 
 /* Cart drawer */
@@ -386,7 +386,7 @@ img[src^="/perfumes/"]{object-fit:contain !important;background:#fff}
   .footer h4{font-size:12px;margin-bottom:10px}
   .footer ul{font-size:14px;gap:8px}
   .copy{margin-top:24px;padding-top:16px;font-size:12px}
-  .wa-float{width:54px;height:54px;right:14px;bottom:14px}
+  .wa-float{width:54px;height:54px;right:14px;bottom:140px}
   .wa-float svg{width:28px;height:28px}
 
   /* Ficha del perfume */
