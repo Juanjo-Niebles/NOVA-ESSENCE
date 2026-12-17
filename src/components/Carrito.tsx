@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useRef, useState, type MouseEvent
 import Link from "next/link";
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import { medir, tipoDe } from "@/lib/metricas";
+import { urlIngreso } from "@/lib/ingreso";
+import { usePathname } from "next/navigation";
 import { cambiarFavorito, guardarFavoritos, guardarPedido, obtenerFavoritos } from "@/app/acciones";
 import { enlaceWhatsapp, foto, nombreCompleto, perfumes, precio } from "@/content/producto";
 import { IcoCerrar, IcoWhatsapp } from "./Iconos";
@@ -42,6 +44,17 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const { user } = useAuth();
   const userId = user?.id;
+  const ruta = usePathname();
+
+  // Al volver de iniciar sesión para comprar (?carrito=1), el carrito se abre solo.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("carrito") !== "1") return;
+    url.searchParams.delete("carrito");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    const t = setTimeout(() => setAbierto(true), 0);
+    return () => clearTimeout(t);
+  }, []);
 
   // El carrito y los favoritos se guardan en el navegador para no perderlos al cambiar de página.
   useEffect(() => {
@@ -108,7 +121,7 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
 
   // Al finalizar por WhatsApp, TODO pedido se guarda en Supabase (con sesión, también se ve en Mi cuenta).
   const finalizar = (e: MouseEvent) => {
-    if (items.length === 0) return;
+    if (items.length === 0 || !userId) return;
     // La dirección es obligatoria para poder entregar el pedido.
     if (direccion.trim().length < 5) {
       e.preventDefault();
@@ -127,7 +140,7 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
         setDireccion("");
         setInfoExtra("");
         setAbierto(false);
-        avisar(userId ? "Pedido guardado en Mi cuenta ✓" : "Pedido registrado ✓");
+        avisar("Pedido guardado en Mi cuenta ✓");
       })
       .catch(() => avisar("Tu pedido se envió por WhatsApp, pero no pudimos registrarlo"));
   };
@@ -197,7 +210,7 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
         </div>
         <div className="drawer-foot">
           <div className="total"><span>Subtotal</span><b>{precio(total)}</b></div>
-          {items.length > 0 && (
+          {items.length > 0 && userId && (
             <div className="entrega">
               <label>
                 Dirección de entrega *
@@ -209,11 +222,15 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
               </label>
             </div>
           )}
-          <a className="btn btn-wa" href={enlaceWhatsapp(mensaje)} target="_blank" rel="noopener noreferrer" onClick={finalizar}>
-            <IcoWhatsapp width={20} height={20} fill="#fff" /> Finalizar pedido por WhatsApp
-          </a>
-          {!userId && items.length > 0 && (
-            <p className="drawer-nota"><a href="/sign-in">Inicia sesión</a> para ver tus pedidos en Mi cuenta.</p>
+          {userId ? (
+            <a className="btn btn-wa" href={enlaceWhatsapp(mensaje)} target="_blank" rel="noopener noreferrer" onClick={finalizar}>
+              <IcoWhatsapp width={20} height={20} fill="#fff" /> Finalizar pedido por WhatsApp
+            </a>
+          ) : (
+            <>
+              <a className="btn btn-dark" href={urlIngreso(`${ruta}?carrito=1`)}>Inicia sesión para comprar</a>
+              <p className="drawer-nota">Para comprar necesitas una cuenta. Tu carrito se queda guardado.</p>
+            </>
           )}
           <button className="btn" onClick={() => setAbierto(false)}>Seguir comprando</button>
         </div>

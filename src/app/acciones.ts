@@ -46,10 +46,11 @@ export async function cambiarFavorito(perfumeId: string, guardar: boolean): Prom
 
 type ItemPedido = { id: string; variante: string; cantidad: number };
 
-/** Guarda TODOS los pedidos: con sesión, a nombre de la persona; sin sesión, sin dueño.
+/** Guarda el pedido a nombre de quien inició sesión (solo se compra con cuenta).
  *  Los precios se calculan aquí con el catálogo (no se confía en lo que manda el navegador). */
 export async function guardarPedido(items: ItemPedido[], entrega: { direccion: string; infoExtra?: string }): Promise<boolean> {
   const { user, accessToken } = await withAuth();
+  if (!user) return false; // Solo se compra con cuenta.
   const direccion = String(entrega?.direccion ?? "").trim().slice(0, 200);
   const info_extra = String(entrega?.infoExtra ?? "").trim().slice(0, 200) || null;
   if (direccion.length < 5) return false;
@@ -67,9 +68,7 @@ export async function guardarPedido(items: ItemPedido[], entrega: { direccion: s
   if (limpios.length === 0) return false;
 
   const total = limpios.reduce((s, i) => s + i.precio * i.cantidad, 0);
-  const { error } = user
-    ? await supabaseDe(accessToken).from("pedidos").insert({ user_id: user.id, items: limpios, total, direccion, info_extra })
-    : await supabaseDe().from("pedidos").insert({ items: limpios, total, direccion, info_extra });
+  const { error } = await supabaseDe(accessToken).from("pedidos").insert({ user_id: user.id, items: limpios, total, direccion, info_extra });
   if (error) throw new Error("No pudimos guardar tu pedido");
   return true;
 }

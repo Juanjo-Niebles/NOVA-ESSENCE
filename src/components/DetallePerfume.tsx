@@ -3,6 +3,8 @@
 
 import { useEffect, useState } from "react";
 import { medir } from "@/lib/metricas";
+import { urlIngreso } from "@/lib/ingreso";
+import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import {
   enlaceWhatsapp, foto, nombreCompleto, precio, precioDecant, type Perfume,
 } from "@/content/producto";
@@ -14,6 +16,7 @@ const pestanas = [["notas", "Notas olfativas"], ["desc", "Descripción"], ["deca
 
 export default function DetallePerfume({ p }: { p: Perfume }) {
   const { agregar, favoritos, alternarFavorito } = useCarrito();
+  const { user } = useAuth();
   const fav = favoritos.includes(p.id);
   const nombre = nombreCompleto(p);
   // Solo las fotos de este perfume.
@@ -119,9 +122,15 @@ export default function DetallePerfume({ p }: { p: Perfume }) {
               Agregar al carrito
             </button>
           </div>
-          <a className="btn btn-wa" href={enlaceWhatsapp(mensaje)} target="_blank" rel="noopener noreferrer">
-            <IcoWhatsapp width={20} height={20} fill="#fff" /> Comprar por WhatsApp
-          </a>
+          {user ? (
+            <a className="btn btn-wa" href={enlaceWhatsapp(mensaje)} target="_blank" rel="noopener noreferrer">
+              <IcoWhatsapp width={20} height={20} fill="#fff" /> Comprar por WhatsApp
+            </a>
+          ) : (
+            <a className="btn btn-wa" href={urlIngreso(`/producto/${p.id}`)}>
+              <IcoWhatsapp width={20} height={20} fill="#fff" /> Inicia sesión para comprar
+            </a>
+          )}
 
           <ul className="assure">
             <li><IcoCheck />Producto 100% original, con garantía de autenticidad</li>

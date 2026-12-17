@@ -19,7 +19,7 @@ Elegir un perfume, escoger decant (3, 5 o 10 ML) o botella completa, y hacer el 
 
 ## Cómo usa cada herramienta
 - **Landing (GitHub + Vercel):** la tienda publicada con los 16 perfumes, la explicación de los decants y cómo comprar.
-- **Cuentas (WorkOS):** entrar con Google para guardar favoritos y ver sus pedidos. También se puede comprar sin cuenta.
+- **Cuentas (WorkOS):** entrar con Google para guardar favoritos y ver sus pedidos. Para comprar hay que tener cuenta (así cada pedido queda a nombre de alguien y se evitan pedidos falsos).
 - **Datos (Supabase):** pedidos (perfume, decant o botella, tamaño, cantidad, total, fecha, estado, nombre y celular para la entrega) y favoritos. Cada persona ve solo lo suyo. No se guardan datos innecesarios (nada de cédula).
 - **Métricas (PostHog):** visitas a la tienda, cuántos eligen decant vs. botella, cuántos hacen el pedido y los perfumes más vistos. Solo clics y visitas: nunca nombres, correos ni celulares.
 - **Agente de voz (ElevenLabs):** un vendedor virtual que responde las preguntas frecuentes de los clientes.

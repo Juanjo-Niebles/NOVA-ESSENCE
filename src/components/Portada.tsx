@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { enlaceWhatsapp, foto, kitRegalo, nombreCompleto, perfumes, precio } from "@/content/producto";
 import { IcoDer, IcoIzq } from "./Iconos";
+import { useAuth } from "@workos-inc/authkit-nextjs/components";
+import { urlIngreso } from "@/lib/ingreso";
 
 // Portada de Navidad: un perfume por diapositiva sobre un fondo navideño (fotos gratuitas de Unsplash).
 // En enero se puede volver a la portada normal cambiando esta lista.
@@ -22,6 +24,11 @@ const total = fondos.length;
 
 export default function Portada() {
   const [actual, setActual] = useState(0);
+  // Solo se compra con cuenta: sin sesión, el kit lleva primero a iniciar sesión.
+  const { user } = useAuth();
+  const kit = user
+    ? { href: enlaceWhatsapp(mensajeKit), target: "_blank", rel: "noopener noreferrer" }
+    : { href: urlIngreso("/") };
   const d = diapositivas[actual]; // undefined en la diapositiva de la promo
 
   // Cambia de diapositiva sola cada 6 segundos.
@@ -65,7 +72,7 @@ export default function Portada() {
             <div className="eyebrow">Promo Navidad</div>
             <h1>Kit Regalo: 3 decants</h1>
             <div className="hero-pick">
-              <a href={enlaceWhatsapp(mensajeKit)} target="_blank" rel="noopener noreferrer" className="hero-card" aria-label="Pedir el Kit Regalo por WhatsApp">
+              <a {...kit} className="hero-card" aria-label="Pedir el Kit Regalo por WhatsApp">
                 <img src={foto(kitRegalo.foto, 700)} alt="Tres frascos pequeños de perfume" />
               </a>
               <div className="hero-pick-txt">
@@ -75,7 +82,7 @@ export default function Portada() {
             </div>
             <p>El regalo perfecto para que prueben tres fragancias antes de elegir la suya.</p>
             <div className="actions">
-              <a className="btn btn-wa" href={enlaceWhatsapp(mensajeKit)} target="_blank" rel="noopener noreferrer">Pedir kit por WhatsApp</a>
+              <a className="btn btn-wa" {...kit}>{user ? "Pedir kit por WhatsApp" : "Inicia sesión para pedir el kit"}</a>
               <a className="btn btn-light" href="#mas-vendidos">Ver perfumes</a>
             </div>
           </div>
