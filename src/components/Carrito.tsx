@@ -74,6 +74,14 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
     if (cargado.current) localStorage.setItem("nova-favs", JSON.stringify(favoritos));
   }, [favoritos]);
 
+  // Mientras el carrito está abierto (haciendo el pedido), Nova se esconde para no estorbar.
+  useEffect(() => {
+    document.body.classList.toggle("pagando", abierto);
+    if (abierto) {
+      document.dispatchEvent(new CustomEvent("elevenlabs-agent:expand", { detail: { action: "collapse" } }));
+    }
+  }, [abierto]);
+
   // Con sesión iniciada, los favoritos viven en Supabase: se juntan los del navegador con los de la cuenta.
   useEffect(() => {
     if (!userId) return;
