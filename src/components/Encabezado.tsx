@@ -8,6 +8,7 @@ import { foto, nombreCompleto, perfumes, precio, producto } from "@/content/prod
 import { useCarrito } from "./Carrito";
 import FiltroLink from "./FiltroLink";
 import { buscarPerfumes } from "./filtros";
+import { urlIngreso } from "@/lib/ingreso";
 import { IcoBolsa, IcoBuscar, IcoCorazon, IcoMenu, IcoUsuario } from "./Iconos";
 
 // Menú principal: cada opción abre "Más vendidos" con su filtro (o la sección de decants).
@@ -105,6 +106,12 @@ export default function Encabezado() {
             ) : (
               <FiltroLink key={t} filtro={f} alTocar={() => setMenuAbierto(false)}>{t}</FiltroLink>
             ),
+          )}
+          {/* En el celular, la cuenta también está en el menú para que se encuentre fácil. */}
+          {user ? (
+            <Link className="nav-cuenta" href="/mi-cuenta" onClick={() => setMenuAbierto(false)}>Mi cuenta · Mis pedidos</Link>
+          ) : (
+            <a className="nav-cuenta" href={urlIngreso("/mi-cuenta")}>Iniciar sesión · Mis pedidos</a>
           )}
         </nav>
       </header>

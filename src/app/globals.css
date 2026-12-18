@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .badge{position:absolute;top:4px;right:2px;min-width:19px;height:19px;border-radius:10px;background:#e9a23b;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 5px}
 .badge[hidden]{display:none}
 .menu-toggle{display:none}
+.nav .nav-cuenta{display:none}
 .nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 34px;padding:0 24px 12px;font-size:14px;letter-spacing:.12em}
 .nav a{padding:6px 0;border-bottom:1.5px solid transparent}
 .nav a:hover,.nav a.active{border-color:var(--ink)}
@@ -249,6 +250,7 @@ body.pagando elevenlabs-convai,body.pagando .cerrar-nova{display:none!important}
   .menu-toggle{display:grid}
   .nav{display:none;flex-direction:column;align-items:flex-start;gap:0;padding:0 24px 12px}
   .nav.open{display:flex}
+  .nav .nav-cuenta{display:block;font-weight:600}
   .nav a{width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
   .logo img{height:42px}
   .header-top{padding:10px 16px}
