@@ -160,6 +160,7 @@ section{padding:72px 0}
 
 /* WhatsApp float */
 .wa-float{position:fixed;right:22px;bottom:150px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.cerrar-nova{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;padding:10px 20px;border:0;border-radius:999px;background:#111;color:#fff;font-family:inherit;font-size:15px;font-weight:600;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 .wa-float svg{width:32px;height:32px;fill:#fff}
 
 /* Cart drawer */
