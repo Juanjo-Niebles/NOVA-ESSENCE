@@ -268,7 +268,6 @@ body.pagando elevenlabs-convai,body.pagando .cerrar-nova{display:none!important}
   .cats{display:flex;overflow-x:auto;gap:16px;scrollbar-width:none;margin:0 -24px;padding:0 24px}
   .cat{flex:0 0 116px}
   .cat span{font-size:13px}
-  .icons [aria-label="Mi cuenta"]{display:none}
   .icons .icon-btn{width:38px}
   .icons{gap:0}
   .logo img{height:46px}
